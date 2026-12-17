@@ -128,11 +128,11 @@
       nav: "work",
       html: `
         <div class="wrap back-bar"><a class="back" href="#games" data-back>← Back to games</a></div>
-        ${p.cover ? `<div class="wrap banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
         <article class="project">
           <div class="wrap">
             <div class="project-top">
               <div>
+                ${p.cover ? `<div class="banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
                 <h1${ed(`projects.${i}.name`, p.name)}>${p.name}</h1>
                 ${p.summary || editing() ? `<p class="summary"${ed(`projects.${i}.summary`, p.summary)}>${p.summary}</p>` : ""}
                 <div class="prose"${edList(`projects.${i}.text`, "+ Add paragraph")}>${p.text.map((t, n) => `<p${ed(`projects.${i}.text.${n}`, t)}>${t}</p>`).join("")}</div>

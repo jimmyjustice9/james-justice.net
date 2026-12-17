@@ -262,7 +262,12 @@
         grid.classList.toggle("all-tall", tall > 0 && tall === imgs.length);
       };
       imgs.forEach((img) => {
-        const check = () => { img.closest(".shot").classList.toggle("tall", img.naturalHeight > img.naturalWidth * 1.2); done(); };
+        const check = () => {
+          const shot = img.closest(".shot"), tall = img.naturalHeight > img.naturalWidth * 1.2;
+          shot.classList.toggle("tall", tall);
+          shot.style.aspectRatio = tall ? `${img.naturalWidth} / ${img.naturalHeight}` : "";
+          done();
+        };
         if (img.complete && img.naturalWidth) check();
         else { img.loading = "eager"; img.addEventListener("load", check, { once: true }); img.addEventListener("error", done, { once: true }); }
       });

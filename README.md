@@ -82,7 +82,7 @@ from https://fontawesome.com/icons (free icons only).
 ## Page addresses
 
 Each page has its own link you can share, e.g. `yoursite.net/#chronicles`,
-`#work`, `#professional`, `#indie`, `#about`, `#contact`, `#gallery`. The old Carrd addresses (`#soloprojects`,
+`#games` (also `#work`), `#professional`, `#indie`, `#about`, `#contact`, `#gallery`. The old Carrd addresses (`#soloprojects`,
 `#curseoffafnir`, `#aboutme`, and so on) still work.
 
 ## Putting it online for free

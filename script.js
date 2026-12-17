@@ -9,7 +9,7 @@
 
   // Older addresses keep working (Carrd's #soloprojects, #curseoffafnir, etc.)
   const aliases = {
-    projects: "work", soloprojects: "indie", teamprojects: "professional",
+    projects: "work", games: "work", soloprojects: "indie", teamprojects: "professional",
     solo: "indie", team: "professional", aboutme: "about",
   };
   const squash = (s) => s.replace(/-/g, "").toLowerCase();
@@ -96,9 +96,9 @@
 
   function workPage(scrollTo) {
     return {
-      title: `Work — ${S.name}`,
+      title: `Games — ${S.name}`,
       nav: "work",
-      html: `<div class="page"><div class="wrap"><h1 class="page-title">Work</h1></div></div>${workSections("h2")}`,
+      html: `<div class="page"><div class="wrap"><h1 class="page-title">Games</h1></div></div>${workSections("h2")}`,
       after: () => scrollTo && $(scrollTo)?.scrollIntoView({ behavior: "instant" }),
     };
   }
@@ -127,7 +127,7 @@
       title: `${p.name} — ${S.name}`,
       nav: "work",
       html: `
-        <div class="wrap back-bar"><a class="back" href="#work" data-back>← Back to work</a></div>
+        <div class="wrap back-bar"><a class="back" href="#games" data-back>← Back to games</a></div>
         ${p.cover ? `<div class="wrap banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
         <article class="project">
           <div class="wrap">
@@ -283,7 +283,7 @@
     const a = e.target.closest("a[href^='#']");
     if (!a) return;
     saveScroll();
-    // "Back to work" acts like the browser's Back button when the visitor came from this site
+    // "Back to games" acts like the browser's Back button when the visitor came from this site
     if (a.hasAttribute("data-back") && history.state && history.state.fromSite) { e.preventDefault(); history.back(); return; }
     clickedInSite = true;
   }, true);

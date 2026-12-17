@@ -43,6 +43,13 @@ the `gallery.images` list in `content.js`:
 
 **Link to a playable build:** put the itch.io (or other) link in the project's `playUrl`.
 
+**List what you worked on:** add lines to the project's `contributions` list, one
+item in quotes per line, each followed by a comma. The "My contributions" section
+appears on the project page once the list has at least one item.
+
+**Extra links (store pages, trailers):** add `{ label: "App Store", url: "https://..." }`
+to the project's `links` list. A project with no `cover` shows a plain title block.
+
 **Change contact links or icons:** edit the `contacts` list. Icon names come
 from https://fontawesome.com/icons (free icons only).
 

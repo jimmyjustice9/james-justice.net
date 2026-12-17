@@ -94,6 +94,9 @@ window.SITE = {
         // the systems or features you designed, levels/arenas you built,
         // content you shipped (units, Leaders, seasons), tools you used, and results.
       ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
+      ],
       images: [
         // TODO: add screenshots, e.g. "images/projects/rift-wars/1.jpg",
       ],
@@ -116,6 +119,9 @@ window.SITE = {
         // levels or campaign missions you designed, systems you owned,
         // your work on the UGC tool, events you ran, and what you learned.
       ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
+      ],
       images: [
         // TODO: add screenshots, e.g. "images/projects/mutant-forge/1.jpg",
       ],
@@ -133,6 +139,9 @@ window.SITE = {
         "Project Revaria is a passion project I started working on after becoming comfortable with Unity's OpenXR Plugin and XR Interaction Toolkit. Currently in it's early stages of development, I have created everything for the game so far besides most of the artwork.",
         "This game will play like a RogueLite with some adventuring aspects in it. Being a RogueLite, I want to keep the areas hand-crafted so for the dungeons, I will be making multiple floors and layouts which will allow me to do a lot of fun experiments with the level design in the game.",
         "Throughout making this game, I have learned more and more about Unity's OpenXR, Unity's XR Interaction Toolkit, VR interactions with things such as grabbing, UI, hitboxes, sockets, and more. The more I add to this project, the more I find out about how much VR can really do.",
+      ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
       ],
       images: [
         "images/projects/revaria/1.jpg",
@@ -154,6 +163,9 @@ window.SITE = {
         "Chronicles is a game made within the time span of roughly 7 months. Everything in the game aside from the audio and text font was all made by me. This game follows the Japanese Chronicles accurately according to what was written. Chronicles gave me the ability to create multiple different levels with a ton of different lighting and post-processing effects, allowing for a variety of environments. This game was built in Unity 3D and all the textures were made with Adobe Photoshop. All models were made in Autodesk Maya.",
         "Throughout making this game, it had shown me things such as all documentation (LDD, GDD, Asset Lists, etc.) as well as simple sketches and just how far they can take you if done correctly. This game has helped my ability to incorporate story and narrative within a playable game, making it something that the player is able to immerse themselves in. Everything from the main theme, to the footsteps, and even the dirt textures and leaf shapes were all taken into consideration not just for visuals, but also when it came to how this would all help improve the gameplay experience for the player.",
       ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
+      ],
       images: [
         "images/projects/chronicles/1.png",
         "images/projects/chronicles/2.gif",
@@ -173,6 +185,9 @@ window.SITE = {
         "Vestige is a project that took place during my school's minor production. During this 9 week development process, I worked with the producer, artists, and programmers to ensure that this game had the looks, functionality, and immersion I was looking to give the player.",
         "Throughout the development of the game, I had taken inspiration not only from popular games such as red dead redemption but from real-life nature as well. Given that this was a psychological thriller game, I shaped each environment to fit the scenery and the mental state of the player or monster inhabiting the domain. The Maturnal for example lives in a mountainous region, however, the maternal also represents grief.",
         "To show this, I sculpted the mountain based on numerous references and then played into the theme by making the soul (object player needs to beat domain) held within a cradle surrounded by a picket fence. This is to represent the ideal life that the main character was hoping to have, but was never able to achieve.",
+      ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
       ],
       images: [
         "images/projects/vestige/1.jpg",
@@ -195,6 +210,9 @@ window.SITE = {
         "After taking into account the game's loop, core pillars, and how the player would initially react to getting tossed in the game, I was able to get a solid map sketched out and sent to the artists. I then proceeded to grey box, import models and textures, build materials in Unity, apply code to the player, interactables, make particle systems, and overall assemble the whole project.",
         "Once the project was done, this game got almost unanimous 10's across the board from the other students, and also impressed the class a year above us. This game was made in the Unity3D engine. All models provided by art students were made in Maya, along with texturing in Adobe Photoshop.",
       ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
+      ],
       images: [
         "images/projects/cosmender/1.jpg",
         "images/projects/cosmender/2.gif",
@@ -214,6 +232,9 @@ window.SITE = {
         "The Curse of Fafnir is a game based on Norse Mythology. I heard about the curse of Fafnir and it really piqued my interest, so I began to create a game about it. At the time I had been playing a lot of Binding of Isaac, so I decided to go with a dungeon crawler-type game. In this game, I went to the Unity asset store and purchased the dungeon tileset, along with 2d sprites.",
         "Although I purchased the sprites, I had to manually go in and create 4 frame loopable animations for each one I chose to use. This took some time and effort to get it all to match and look indifferent to the other animations, however, once the animations were done, it had looked amazing.",
         "In this game, I hand-animated sprites, wrote all of the code (health bars, combat, UI, etc.), worked with post-processing, and assembled the game in Unity2D. The art assets were animated through a steam app called Aseprite.",
+      ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
       ],
       images: [
         "images/projects/curse-of-fafnir/1.gif",
@@ -235,6 +256,9 @@ window.SITE = {
         "DeciQuest Remastered is a passion project inspired by games I had grown up with. This game was made in about a month with a team of 3. In this game, I was the developer, level designer, artist, and programmer. In my team of 4, the other 3 were just starting out and because of that, they were only comfortable working on art for the game.",
         "That being said, I gave them tasks of certain art that had to be done by a certain time frame and as they worked those out, I began the coding and implementation into Unity. After the initial game was finished, I then touched it up about 6 months later with a few friends who had made some new art assets for the game, and now look visually more pleasing. The game was made in Unity2D and all art was done on an online website called Pixilart.",
       ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
+      ],
       images: [
         "images/projects/deciquest/1.gif",
         "images/projects/deciquest/2.gif",
@@ -254,6 +278,9 @@ window.SITE = {
         "This game was made for a game jam that lasted roughly 2 and a half days. I, along with the other contestants were all given the task of making a game that fits best with the given music. And so when I got the music, I listened to it over and over again until I just about had it memorized. I then made multiple prototypes throughout the first 70% of the game jam, however, I wasn't fond of any. It was then when I made a bunny image, that my friend teased me about it looking like a turtle.",
         "We then joked around for a bit about it and then it popped into my head, a game about a self-conscious turtle. This game in my head would be cute but also have a deeper meaning. And so I began to create it in the few hours I had left. I recolored some assets from the earlier prototypes and slapped them into the game and soon enough the game was finished.",
         "Throughout this game the player may view it however they would like to. Is this a shy turtle? Is this turtle playing hide and seek with me? Is this my pet turtle? All these questions allow for the player to form their own mental image of what the games narrative is like, allowing for a more personal experience during gameplay. The game was made in Unity2D and the assets were made online using Pixilart.",
+      ],
+      contributions: [
+        // List what you worked on, one item per line, e.g. "Designed the campaign's first 10 levels",
       ],
       images: [
         "images/projects/shy-turtle/1.gif",

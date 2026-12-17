@@ -85,7 +85,7 @@
       title: `Work — ${S.name}`,
       nav: "work",
       html: `<div class="page"><div class="wrap"><h1 class="page-title">Work</h1></div></div>${workSections("h2")}`,
-      after: () => scrollTo && $(scrollTo)?.scrollIntoView(),
+      after: () => scrollTo && $(scrollTo)?.scrollIntoView({ behavior: "instant" }),
     };
   }
 
@@ -100,6 +100,7 @@
       title: `${p.name} — ${S.name}`,
       nav: "work",
       html: `
+        <div class="wrap back-bar"><a class="back" href="#work" data-back>← Back to work</a></div>
         ${p.cover ? `<div class="banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
         <article class="project">
           <div class="wrap">
@@ -108,6 +109,7 @@
                 <h1>${p.name}</h1>
                 ${p.summary ? `<p class="summary">${p.summary}</p>` : ""}
                 <div class="prose">${p.text.map((t) => `<p>${t}</p>`).join("")}</div>
+                ${(p.contributions || []).length ? `<h2 class="contrib-title">My contributions</h2><ul class="contributions">${p.contributions.map((c) => `<li>${c}</li>`).join("")}</ul>` : ""}
               </div>
               <aside>
                 <dl class="details">
@@ -242,6 +244,22 @@
 
   /* ---------- Router: shows one page based on the #address ---------- */
   let firstRender = true;
+  let clickedInSite = false; // was this page opened by a link on this site?
+
+  // Each page remembers its scroll position, so Back returns to the same spot
+  // and a newly opened page always starts at the top (no sliding).
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const saveScroll = () => history.replaceState({ ...(history.state || {}), y: window.scrollY }, "");
+  let saveTimer;
+  window.addEventListener("scroll", () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveScroll, 100); }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    saveScroll();
+    // "Back to work" acts like the browser's Back button when the visitor came from this site
+    if (a.hasAttribute("data-back") && history.state && history.state.fromSite) { e.preventDefault(); history.back(); return; }
+    clickedInSite = true;
+  }, true);
   function render() {
     clearInterval(slideTimer);
     if (!lb.hidden) closeLightbox();
@@ -258,14 +276,17 @@
     else if (project) page = projectPage(project);
     else page = homePage();
 
-    window.scrollTo(0, 0);
     document.body.classList.toggle("is-home", !!page.home);
     $("page").innerHTML = page.html;
     document.title = page.title;
     document.querySelectorAll(".main-nav a").forEach((a) =>
       a.dataset.page === page.nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (!history.state || !("fromSite" in history.state)) history.replaceState({ fromSite: clickedInSite }, "");
+    clickedInSite = false;
+    const savedY = typeof history.state.y === "number" ? history.state.y : null;
+    window.scrollTo({ top: savedY || 0, behavior: "instant" });
     if (page.after) page.after();
-    if (key === "contact") $("contact")?.scrollIntoView();
+    if (savedY === null && key === "contact") $("contact")?.scrollIntoView({ behavior: "instant" });
     if (!firstRender) $("page").focus({ preventScroll: true });
     firstRender = false;
   }

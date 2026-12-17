@@ -81,7 +81,7 @@ ul { list-style: none; padding: 0; }
 .is-home .site-header { position: absolute; left: 0; right: 0; top: 0; }
 
 /* ---------- Home ---------- */
-.hero { position: relative; height: min(88vh, 50rem); min-height: 30rem; overflow: hidden; background: #000; }
+.hero { position: relative; height: min(72vh, 42rem); min-height: 26rem; overflow: hidden; background: #000; }
 .hero .slides img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; opacity: 0; transition: opacity 1.6s ease;
@@ -95,17 +95,17 @@ ul { list-style: none; padding: 0; }
 }
 .is-home .main-nav a { color: #dcd7cf; }
 .is-home .main-nav a:hover { color: var(--accent); }
-.hero-content { position: absolute; z-index: 1; left: 0; right: 0; bottom: 3.5rem; }
+.hero-content { position: absolute; z-index: 1; left: 0; right: 0; bottom: 2rem; }
 .hero h1 { font-size: clamp(3.75rem, 12vw, 9.5rem); font-weight: 700; letter-spacing: -0.005em; }
-.hero .role { font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.85rem); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-top: 0.6rem; }
+.hero .role { font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.85rem); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.25rem; }
 /* "The Pitch" section under the slideshow */
-.pitch { padding: 4.5rem 0 1rem; }
+.pitch { padding: 2.25rem 0 0.5rem; }
 .pitch .wrap { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem 3rem; align-items: baseline; }
 .pitch h2 { font-size: 1.6rem; color: var(--accent); letter-spacing: 0.06em; }
 .pitch-body { max-width: 44rem; }
 .pitch-headline { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.1; margin-bottom: 1.1rem; }
 .pitch-body p + p { font-size: 1.15rem; line-height: 1.6; color: var(--text); }
-@media (max-width: 900px) { .pitch .wrap { grid-template-columns: 1fr; gap: 1rem; } .pitch { padding-top: 3rem; } }
+@media (max-width: 900px) { .pitch .wrap { grid-template-columns: 1fr; gap: 1rem; } .pitch { padding-top: 1.75rem; } }
 
 /* ---------- Work lists ---------- */
 .work-section { padding: 4.5rem 0 1rem; }
@@ -225,7 +225,7 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
   .header-inner { flex-direction: column; gap: 0.5rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
   .main-nav { gap: 1.5rem; }
   .work-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero { height: 82vh; }
+  .hero { height: 68vh; }
   .hero-content { bottom: 2rem; }
   .lightbox { grid-template-columns: 1fr; padding: 4rem 0.5rem 1rem; }
   .lb-prev, .lb-next { position: absolute; bottom: 1rem; }

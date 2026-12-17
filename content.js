@@ -20,8 +20,8 @@ window.SITE = {
 
   /* ---------- Who you are (used in the header, home page and tab title) ---------- */
   name: "James Justice",
-  role: "Game & Level Designer",
-  pageTitle: "James Justice — Game & Level Designer",
+  role: "Game Designer",
+  pageTitle: "James Justice — Game Designer",
 
   /* ---------- Contact links ----------
      Shown in the header, About page and footer.

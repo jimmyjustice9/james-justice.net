@@ -140,8 +140,9 @@ ul { list-style: none; padding: 0; }
 /* ---------- Project page ---------- */
 /* The banner keeps the image's own shape and shrinks with the window;
    very tall screens are capped so the title stays near the top. */
-.banner { background: #000; }
-.banner img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: cover; }
+/* Project cover: kept whole (never cropped), about a third of the screen tall,
+   and shrinks with the window. */
+.banner img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(36vh, 20rem); }
 .back-bar { padding-top: 0.25rem; padding-bottom: 1rem; }
 .back { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.05rem; color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--accent); }
@@ -151,7 +152,7 @@ ul { list-style: none; padding: 0; }
 .contributions li.contrib-empty { color: var(--muted); font-style: italic; }
 .contributions li.contrib-empty::before { background: var(--muted); }
 .contributions li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 0.55rem; height: 2px; background: var(--accent); }
-.project { padding: 3rem 0 2rem; }
+.project { padding: 2.25rem 0 2rem; }
 .project-top { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 4rem; }
 .project h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
 .project .summary { font-size: 1.25rem; line-height: 1.5; max-width: var(--reading-width); margin-top: 1.25rem; }

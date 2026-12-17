@@ -128,7 +128,7 @@
       nav: "work",
       html: `
         <div class="wrap back-bar"><a class="back" href="#work" data-back>← Back to work</a></div>
-        ${p.cover ? `<div class="banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
+        ${p.cover ? `<div class="wrap banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
         <article class="project">
           <div class="wrap">
             <div class="project-top">

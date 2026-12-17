@@ -87,7 +87,7 @@ window.SITE = {
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.reflectiongames.auto.android" },
         { label: "Reflection Games", url: "https://www.reflection.games/home" },
       ],
-      cover: "",   // TODO: add a wide image, e.g. "images/projects/rift-wars/cover.jpg"
+      cover: "images/projects/rift-wars/cover.png",
       text: [
         "For the past four years I've worked at Reflection Games, a Seattle studio, on Rift Wars, the studio's debut mobile game. Rift Wars: Merge Arena is a fast PvP strategy battler: each match, players draft a squad, merge identical units to power them up, and build synergies to outplay their opponent.",
         // TODO: add paragraphs about what YOU did on Rift Wars, for example:
@@ -109,7 +109,7 @@ window.SITE = {
       links: [
         { label: "Archived Mutant Forge site", url: "https://web.archive.org/web/20240321071342/https://www.mutantforge.com/" },
       ],
-      cover: "",   // TODO: add a wide image, e.g. "images/projects/mutant-forge/cover.jpg"
+      cover: "images/projects/mutant-forge/cover.webp",
       text: [
         "Mutant Forge is a free-to-play, real-time strategy battler I worked on at Reflection Games. Players forge, clone and mutate their units across a campaign, ranked multiplayer PvP and limited-time events, and can build their own content with an in-game user-generated-content (UGC) tool.",
         // TODO: add paragraphs about what YOU did on Mutant Forge, for example:

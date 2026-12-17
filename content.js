@@ -29,7 +29,7 @@ window.SITE = {
      color: the icon's accent color.                                    */
   contacts: [
     { label: "itch.io",   url: "https://jimjimgames.itch.io/",              icon: "fa-brands fa-itch-io",   color: "#FA5C5C" },
-    { label: "LinkedIn",  url: "https://www.linkedin.com/in/james-justice-03948b243/", icon: "fa-brands fa-linkedin-in", color: "#0A9BFF" },
+    { label: "LinkedIn",  url: "https://www.linkedin.com/in/james-justice-23xr/", icon: "fa-brands fa-linkedin-in", color: "#0A9BFF" },
     { label: "Instagram", url: "https://www.instagram.com/_jimmy_justice_/", icon: "fa-brands fa-instagram", color: "#FF99F5" },
     { label: "Email",     url: "mailto:jamesjgamedesign@gmail.com",         icon: "fa-solid fa-envelope",   color: "#7DFFE8" },
     { label: "Phone",     url: "tel:4254041255",                            icon: "fa-solid fa-phone",      color: "#5BE35B" },
@@ -74,6 +74,31 @@ window.SITE = {
      images:   screenshots on the project page (click to enlarge)        */
   projects: [
     {
+      id: "rift-wars",
+      category: "professional",
+      name: "Rift Wars",
+      role: "Reflection Games",   // TODO: replace with your job title, e.g. "Level Designer"
+      summary: "Reflection Games' debut title: a free-to-play PvP auto-battler for mobile where players draft a squad, merge units and battle other players.",
+      facts: { Studio: "Reflection Games (Seattle)", Role: "", Timeframe: "2022 – present (4 years)", Platforms: "iOS, Android", Engine: "", Tools: "" },
+      playUrl: "",
+      // Extra links shown under the details (store pages, trailers, press...)
+      links: [
+        { label: "App Store", url: "https://apps.apple.com/us/app/rift-wars-merge-arena/id6753829850" },
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.reflectiongames.auto.android" },
+        { label: "Reflection Games", url: "https://www.reflection.games/home" },
+      ],
+      cover: "",   // TODO: add a wide image, e.g. "images/projects/rift-wars/cover.jpg"
+      text: [
+        "For the past four years I've worked at Reflection Games, a Seattle studio, on Rift Wars, the studio's debut mobile game. Rift Wars: Merge Arena is a fast PvP strategy battler: each match, players draft a squad, merge identical units to power them up, and build synergies to outplay their opponent.",
+        // TODO: add paragraphs about what YOU did on Rift Wars, for example:
+        // the systems or features you designed, levels/arenas you built,
+        // content you shipped (units, Leaders, seasons), tools you used, and results.
+      ],
+      images: [
+        // TODO: add screenshots, e.g. "images/projects/rift-wars/1.jpg",
+      ],
+    },
+    {
       id: "revaria",
       category: "indie",
       name: "Project: Revaria",
@@ -115,7 +140,7 @@ window.SITE = {
     },
     {
       id: "vestige",
-      category: "professional",
+      category: "indie",
       name: "Vestige",
       role: "Lead Level Designer",
       summary: "A psychological thriller where each environment is sculpted to reflect the grief of the monster that rules it.",
@@ -135,7 +160,7 @@ window.SITE = {
     },
     {
       id: "cosmender",
-      category: "professional",
+      category: "indie",
       name: "Cosmender",
       role: "Level & Content Designer",
       summary: "A 48-hour game jam entry on the theme \"Sparkle\": I designed the map, greyboxed it and assembled the whole project.",
@@ -177,7 +202,7 @@ window.SITE = {
     },
     {
       id: "deciquest",
-      category: "professional",
+      category: "indie",
       name: "DeciQuest Remastered",
       role: "Producer & Lead Designer",
       summary: "A retro-inspired 2D adventure where I led a team of first-time artists and handled design, code and implementation.",

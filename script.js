@@ -25,10 +25,15 @@
   /* ---------- Building blocks ---------- */
   const metaLine = (p) => [p.role, p.facts && p.facts.Timeframe].filter(Boolean).join(" · ");
 
+  // A project without a cover image gets a plain title block instead.
+  const coverImg = (p, alt = "") => p.cover
+    ? `<img src="${p.cover}" alt="${alt}" loading="lazy">`
+    : `<div class="no-cover"><span>${p.name}</span></div>`;
+
   function workItem(p) {
     return `
       <a class="work-item" href="#${p.id}">
-        <div class="thumb"><img src="${p.cover}" alt="" loading="lazy"></div>
+        <div class="thumb">${coverImg(p)}</div>
         <h3>${p.name}</h3>
         <p class="meta">${metaLine(p)}</p>
       </a>`;
@@ -95,7 +100,7 @@
       title: `${p.name} — ${S.name}`,
       nav: "work",
       html: `
-        <div class="banner"><img src="${p.cover}" alt="${p.name}"></div>
+        ${p.cover ? `<div class="banner"><img src="${p.cover}" alt="${p.name}"></div>` : ""}
         <article class="project">
           <div class="wrap">
             <div class="project-top">
@@ -109,7 +114,8 @@
                   ${catTitle ? `<div><dt>Category</dt><dd>${catTitle}</dd></div>` : ""}
                   ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
                 </dl>
-                ${p.playUrl ? `<a class="play" href="${p.playUrl}" target="_blank" rel="noopener">View on itch.io ↗</a>` : ""}
+                ${[...(p.playUrl ? [{ label: "View on itch.io", url: p.playUrl }] : []), ...(p.links || [])]
+                  .map((l) => `<a class="play" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}
               </aside>
             </div>
 

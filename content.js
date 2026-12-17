@@ -78,8 +78,8 @@ window.SITE = {
       category: "professional",
       name: "Rift Wars",
       role: "Reflection Games",   // TODO: replace with your job title, e.g. "Level Designer"
-      summary: "Reflection Games' debut title: a free-to-play PvP auto-battler for mobile where players draft a squad, merge units and battle other players.",
-      facts: { Studio: "Reflection Games (Seattle)", Role: "", Timeframe: "2022 – present (4 years)", Platforms: "iOS, Android", Engine: "", Tools: "" },
+      summary: "A free-to-play PvP auto-battler for mobile where players draft a squad, merge units and battle other players.",
+      facts: { Studio: "Reflection Games (Seattle)", Role: "", Timeframe: "2025 – present", Platforms: "iOS, Android", Engine: "", Tools: "" },
       playUrl: "",
       // Extra links shown under the details (store pages, trailers, press...)
       links: [
@@ -89,7 +89,7 @@ window.SITE = {
       ],
       cover: "images/projects/rift-wars/cover.png",
       text: [
-        "For the past four years I've worked at Reflection Games, a Seattle studio, on Rift Wars, the studio's debut mobile game. Rift Wars: Merge Arena is a fast PvP strategy battler: each match, players draft a squad, merge identical units to power them up, and build synergies to outplay their opponent.",
+        "Since 2025 I've worked on Rift Wars at Reflection Games, a Seattle studio. Rift Wars: Merge Arena is a fast PvP strategy battler: each match, players draft a squad, merge identical units to power them up, and build synergies to outplay their opponent.",
         // TODO: add paragraphs about what YOU did on Rift Wars, for example:
         // the systems or features you designed, levels/arenas you built,
         // content you shipped (units, Leaders, seasons), tools you used, and results.
@@ -104,14 +104,14 @@ window.SITE = {
       name: "Mutant Forge",
       role: "Reflection Games",   // TODO: replace with your job title on Mutant Forge
       summary: "A free-to-play real-time strategy battler from Reflection Games where players forge, clone and mutate their units.",
-      facts: { Studio: "Reflection Games (Seattle)", Role: "", Timeframe: "", Platforms: "", Engine: "", Tools: "" },   // TODO: fill in
+      facts: { Studio: "Reflection Games (Seattle)", Role: "", Timeframe: "2022 – 2025", Platforms: "", Engine: "", Tools: "" },   // TODO: fill in
       playUrl: "",
       links: [
         { label: "Archived Mutant Forge site", url: "https://web.archive.org/web/20240321071342/https://www.mutantforge.com/" },
       ],
       cover: "images/projects/mutant-forge/cover.webp",
       text: [
-        "Mutant Forge is a free-to-play, real-time strategy battler I worked on at Reflection Games. Players forge, clone and mutate their units across a campaign, ranked multiplayer PvP and limited-time events, and can build their own content with an in-game user-generated-content (UGC) tool.",
+        "From 2022 to 2025 I worked at Reflection Games on Mutant Forge, a free-to-play, real-time strategy battler. Players forge, clone and mutate their units across a campaign, ranked multiplayer PvP and limited-time events, and can build their own content with an in-game user-generated-content (UGC) tool.",
         // TODO: add paragraphs about what YOU did on Mutant Forge, for example:
         // levels or campaign missions you designed, systems you owned,
         // your work on the UGC tool, events you ran, and what you learned.

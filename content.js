@@ -99,6 +99,28 @@ window.SITE = {
       ],
     },
     {
+      id: "mutant-forge",
+      category: "professional",
+      name: "Mutant Forge",
+      role: "Reflection Games",   // TODO: replace with your job title on Mutant Forge
+      summary: "A free-to-play real-time strategy battler from Reflection Games where players forge, clone and mutate their units.",
+      facts: { Studio: "Reflection Games (Seattle)", Role: "", Timeframe: "", Platforms: "", Engine: "", Tools: "" },   // TODO: fill in
+      playUrl: "",
+      links: [
+        { label: "Archived Mutant Forge site", url: "https://web.archive.org/web/20240321071342/https://www.mutantforge.com/" },
+      ],
+      cover: "",   // TODO: add a wide image, e.g. "images/projects/mutant-forge/cover.jpg"
+      text: [
+        "Mutant Forge is a free-to-play, real-time strategy battler I worked on at Reflection Games. Players forge, clone and mutate their units across a campaign, ranked multiplayer PvP and limited-time events, and can build their own content with an in-game user-generated-content (UGC) tool.",
+        // TODO: add paragraphs about what YOU did on Mutant Forge, for example:
+        // levels or campaign missions you designed, systems you owned,
+        // your work on the UGC tool, events you ran, and what you learned.
+      ],
+      images: [
+        // TODO: add screenshots, e.g. "images/projects/mutant-forge/1.jpg",
+      ],
+    },
+    {
       id: "revaria",
       category: "indie",
       name: "Project: Revaria",

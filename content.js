@@ -11,46 +11,43 @@
    - Image paths are relative to this folder, e.g. "images/gallery/01.jpg".
    - Paragraphs are lists of strings: one string = one paragraph.
    - You can use simple HTML inside text, e.g. <strong>bold</strong>.
+   - Leave a field as "" (empty) to hide it.
 
    After saving, refresh index.html in your browser to see the change.
    ===================================================================== */
 
 window.SITE = {
 
-  /* ---------- Browser tab + social preview ---------- */
-  pageTitle: "James Justice Game Design and Development portfolio",
-  description: "Game design portfolio of James Justice — Unity 2D, 3D and VR.",
+  /* ---------- Who you are (used in the header, home page and tab title) ---------- */
+  name: "James Justice",
+  role: "Game & Level Designer",
+  pageTitle: "James Justice — Game & Level Designer",
 
-  /* ---------- Header (top left) ---------- */
-  headerTitle: ["James Justice", "Game Design Portfolio"], // one string per line
-
-  /* ---------- Round contact icons (top right) ----------
-     icon:  any free Font Awesome icon name — browse https://fontawesome.com/icons
-            and use the part after "fa-" (e.g. "fa-brands fa-instagram").
-     color: the icon's color.                                           */
+  /* ---------- Contact links ----------
+     Shown in the header, About page and footer.
+     icon:  any free Font Awesome icon — browse https://fontawesome.com/icons
+     color: the icon's accent color.                                    */
   contacts: [
+    { label: "itch.io",   url: "https://jimjimgames.itch.io/",              icon: "fa-brands fa-itch-io",   color: "#FA5C5C" },
+    { label: "LinkedIn",  url: "https://www.linkedin.com/in/james-justice-03948b243/", icon: "fa-brands fa-linkedin-in", color: "#0A9BFF" },
     { label: "Instagram", url: "https://www.instagram.com/_jimmy_justice_/", icon: "fa-brands fa-instagram", color: "#FF99F5" },
     { label: "Email",     url: "mailto:jamesjgamedesign@gmail.com",         icon: "fa-solid fa-envelope",   color: "#7DFFE8" },
-    { label: "Phone",     url: "tel:4254041255",                            icon: "fa-solid fa-phone",      color: "#03AD00" },
-    { label: "itch.io",   url: "https://jimjimgames.itch.io/",              icon: "fa-solid fa-gamepad",    color: "#FFB26B" },
-    { label: "LinkedIn",  url: "https://www.linkedin.com/in/james-justice-03948b243/", icon: "fa-brands fa-linkedin-in", color: "#0094FF" },
+    { label: "Phone",     url: "tel:4254041255",                            icon: "fa-solid fa-phone",      color: "#5BE35B" },
   ],
 
-  /* ---------- Navigation bar ----------
-     page: which page the button opens ("home", "solo", "team", "about", "gallery") */
-  nav: [
-    { label: "Home",          page: "home",    icon: "fa-solid fa-house" },
-    { label: "Solo Projects", page: "solo",    icon: "fa-regular fa-user" },
-    { label: "Team Projects", page: "team",    icon: "fa-solid fa-user" },
-    { label: "About Me",      page: "about",   icon: "fa-solid fa-gamepad" },
-    { label: "Image Gallery", page: "gallery", icon: "fa-solid fa-paintbrush" },
-  ],
-
-  /* ---------- Home page ----------
-     The background slideshow cycles through these images.            */
+  /* ---------- Home page ---------- */
   home: {
-    title: "Welcome",
-    text: "My name is James Justice and I am a video game designer and developer. I have been working in Unity for the past 7 years now in 2d, 3d, and VR.",
+    kicker: "Unity 2D · 3D · VR",
+    intro: "I'm a video game designer and developer who builds levels that pull players in and keep them there, through immersion, atmosphere and story. I've been working in Unity for the past 7 years.",
+    primaryButton: "View projects",
+    secondaryButton: { label: "Play my games", url: "https://jimjimgames.itch.io/" },
+    // Small highlight numbers under the intro. Delete the list items you don't want.
+    stats: [
+      { value: "7+",  label: "years in Unity" },
+      { value: "7",   label: "featured projects" },
+      { value: "VR",  label: "OpenXR & XR Toolkit" },
+    ],
+    // The background slideshow cycles through these images.
     slideshowSeconds: 5,
     slideshow: [
       "images/home/slide-01.jpg", "images/home/slide-02.jpg", "images/home/slide-03.jpg",
@@ -61,30 +58,33 @@ window.SITE = {
     ],
   },
 
-  /* ---------- Project list pages ----------
-     The order of ids here is the order shown on each page.
-     Each id must match an entry in "projects" below.                  */
-  soloPage: { title: "Solo Projects", projects: ["revaria", "chronicles", "curse-of-fafnir", "shy-turtle"] },
-  teamPage: { title: "Team Projects", projects: ["vestige", "cosmender", "deciquest"] },
-
   /* ---------- Projects ----------
+     Projects appear on the site in this order.
+
      To ADD a project: copy one block { ... }, give it a new id, make a
-     folder in images/projects/ for its pictures, then add the id to
-     soloPage or teamPage above.
+     folder in images/projects/ for its pictures, and fill in the fields.
 
      id:       short name with no spaces; becomes the page address (#id)
-     name:     title on the project list
-     heading:  title on the project's own page
-     role:     line under the heading
-     cover:    image shown on the project list
-     text:     paragraphs
-     images:   pictures shown beside the text                         */
+     type:     "solo" or "team" (used by the Solo / Team filter)
+     name:     project title
+     role:     your role on the project
+     summary:  one sentence shown on the project card and at the top of its page
+     tags:     short labels shown on the card
+     facts:    the quick-facts panel on the project page ("" hides a row)
+     playUrl:  link to a playable build ("" hides the Play button)
+     cover:    image on the project card (wide images look best)
+     text:     paragraphs for the project page
+     images:   screenshots on the project page (click to enlarge)        */
   projects: [
     {
       id: "revaria",
+      type: "solo",
       name: "Project: Revaria",
-      heading: "PROJECT: REVARIA",
-      role: "(SOLO PROJECT)",
+      role: "Solo Developer",
+      summary: "A hand-crafted VR roguelite built with Unity's OpenXR plugin and XR Interaction Toolkit.",
+      tags: ["VR", "Unity OpenXR", "Roguelite", "In development"],
+      facts: { Role: "Solo developer", Team: "Solo", Timeframe: "In development", Engine: "Unity (OpenXR, XR Interaction Toolkit)", Tools: "" },
+      playUrl: "https://jimjimgames.itch.io/project-revaria",
       cover: "images/projects/revaria/cover.jpg",
       text: [
         "Project Revaria is a passion project I started working on after becoming comfortable with Unity's OpenXR Plugin and XR Interaction Toolkit. Currently in it's early stages of development, I have created everything for the game so far besides most of the artwork.",
@@ -100,9 +100,13 @@ window.SITE = {
     },
     {
       id: "chronicles",
+      type: "solo",
       name: "Chronicles: Yamato Takeru",
-      heading: "CHRONICLES: YAMATO TAKERU",
-      role: "(SOLO PROJECT)",
+      role: "Solo Developer",
+      summary: "A 3D adventure faithful to the Japanese Chronicles, with every model, texture and level made by me.",
+      tags: ["Unity 3D", "Level design", "Narrative"],
+      facts: { Role: "Solo developer", Team: "Solo", Timeframe: "~7 months", Engine: "Unity 3D", Tools: "Maya, Adobe Photoshop" },
+      playUrl: "https://jimjimgames.itch.io/chronicles-yamato-takeru",
       cover: "images/projects/chronicles/cover.jpg",
       text: [
         "Chronicles is a game made within the time span of roughly 7 months. Everything in the game aside from the audio and text font was all made by me. This game follows the Japanese Chronicles accurately according to what was written. Chronicles gave me the ability to create multiple different levels with a ton of different lighting and post-processing effects, allowing for a variety of environments. This game was built in Unity 3D and all the textures were made with Adobe Photoshop. All models were made in Autodesk Maya.",
@@ -115,10 +119,57 @@ window.SITE = {
       ],
     },
     {
+      id: "vestige",
+      type: "team",
+      name: "Vestige",
+      role: "Lead Level Designer",
+      summary: "A psychological thriller where each environment is sculpted to reflect the grief of the monster that rules it.",
+      tags: ["Level design", "Psychological thriller", "Student production"],
+      facts: { Role: "Lead level designer", Team: "Producer, artists & programmers", Timeframe: "9 weeks", Engine: "", Tools: "" },
+      playUrl: "https://aieusa.itch.io/vestige",
+      cover: "images/projects/vestige/cover.jpg",
+      text: [
+        "Vestige is a project that took place during my school's minor production. During this 9 week development process, I worked with the producer, artists, and programmers to ensure that this game had the looks, functionality, and immersion I was looking to give the player.",
+        "Throughout the development of the game, I had taken inspiration not only from popular games such as red dead redemption but from real-life nature as well. Given that this was a psychological thriller game, I shaped each environment to fit the scenery and the mental state of the player or monster inhabiting the domain. The Maturnal for example lives in a mountainous region, however, the maternal also represents grief.",
+        "To show this, I sculpted the mountain based on numerous references and then played into the theme by making the soul (object player needs to beat domain) held within a cradle surrounded by a picket fence. This is to represent the ideal life that the main character was hoping to have, but was never able to achieve.",
+      ],
+      images: [
+        "images/projects/vestige/1.jpg",
+        "images/projects/vestige/2.jpg",
+        "images/projects/vestige/3.jpg",
+      ],
+    },
+    {
+      id: "cosmender",
+      type: "team",
+      name: "Cosmender",
+      role: "Level & Content Designer",
+      summary: "A 48-hour game jam entry on the theme \"Sparkle\": I designed the map, greyboxed it and assembled the whole project.",
+      tags: ["Game jam", "Unity 3D", "Level design"],
+      facts: { Role: "Level & content designer", Team: "8 students", Timeframe: "2-day game jam", Engine: "Unity 3D", Tools: "Maya, Adobe Photoshop" },
+      playUrl: "https://peterthe-geek.itch.io/cosmender",
+      cover: "images/projects/cosmender/cover.jpg",
+      text: [
+        "Cosmender was a game that I, along with 7 other students made in our school's game jam. We had 2 days to create a game with the theme of \"Sparkle\". First and foremost, the other game designer and I both were in complete agreement when it came to the team getting to know each other before even touching on the game's idea. And so we had a group meeting where we were able to understand each other's strengths and weaknesses.",
+        "This is undoubtedly what helped us make something so great in such a short amount of time. Once getting a solid idea for the game, I then took to pencil and paper and began structuring the layout of the map while getting input from the other designer every little bit.",
+        "After taking into account the game's loop, core pillars, and how the player would initially react to getting tossed in the game, I was able to get a solid map sketched out and sent to the artists. I then proceeded to grey box, import models and textures, build materials in Unity, apply code to the player, interactables, make particle systems, and overall assemble the whole project.",
+        "Once the project was done, this game got almost unanimous 10's across the board from the other students, and also impressed the class a year above us. This game was made in the Unity3D engine. All models provided by art students were made in Maya, along with texturing in Adobe Photoshop.",
+      ],
+      images: [
+        "images/projects/cosmender/1.jpg",
+        "images/projects/cosmender/2.gif",
+        "images/projects/cosmender/3.jpg",
+      ],
+    },
+    {
       id: "curse-of-fafnir",
+      type: "solo",
       name: "The Curse of Fafnir",
-      heading: "THE CURSE OF FAFNIR",
-      role: "(SOLO PROJECT)",
+      role: "Solo Developer",
+      summary: "A Norse-mythology dungeon crawler with hand-animated sprites and all-original code.",
+      tags: ["Unity 2D", "Dungeon crawler", "Animation"],
+      facts: { Role: "Solo developer", Team: "Solo", Timeframe: "", Engine: "Unity 2D", Tools: "Aseprite" },
+      playUrl: "",
       cover: "images/projects/curse-of-fafnir/cover.jpg",
       text: [
         "The Curse of Fafnir is a game based on Norse Mythology. I heard about the curse of Fafnir and it really piqued my interest, so I began to create a game about it. At the time I had been playing a lot of Binding of Isaac, so I decided to go with a dungeon crawler-type game. In this game, I went to the Unity asset store and purchased the dungeon tileset, along with 2d sprites.",
@@ -133,10 +184,34 @@ window.SITE = {
       ],
     },
     {
+      id: "deciquest",
+      type: "team",
+      name: "DeciQuest Remastered",
+      role: "Producer & Lead Designer",
+      summary: "A retro-inspired 2D adventure where I led a team of first-time artists and handled design, code and implementation.",
+      tags: ["Unity 2D", "Production", "Pixel art"],
+      facts: { Role: "Producer & lead designer", Team: "4 people", Timeframe: "~1 month (+ remaster)", Engine: "Unity 2D", Tools: "Pixilart" },
+      playUrl: "",
+      cover: "images/projects/deciquest/cover.jpg",
+      text: [
+        "DeciQuest Remastered is a passion project inspired by games I had grown up with. This game was made in about a month with a team of 3. In this game, I was the developer, level designer, artist, and programmer. In my team of 4, the other 3 were just starting out and because of that, they were only comfortable working on art for the game.",
+        "That being said, I gave them tasks of certain art that had to be done by a certain time frame and as they worked those out, I began the coding and implementation into Unity. After the initial game was finished, I then touched it up about 6 months later with a few friends who had made some new art assets for the game, and now look visually more pleasing. The game was made in Unity2D and all art was done on an online website called Pixilart.",
+      ],
+      images: [
+        "images/projects/deciquest/1.gif",
+        "images/projects/deciquest/2.gif",
+        "images/projects/deciquest/3.jpg",
+      ],
+    },
+    {
       id: "shy-turtle",
+      type: "solo",
       name: "The Shy Turtle",
-      heading: "THE SHY TURTLE",
-      role: "(SOLO PROJECT)",
+      role: "Solo Developer",
+      summary: "A 2.5-day music jam game about a self-conscious turtle, left open for players to interpret.",
+      tags: ["Game jam", "Unity 2D", "Narrative"],
+      facts: { Role: "Solo developer", Team: "Solo", Timeframe: "~2.5-day game jam", Engine: "Unity 2D", Tools: "Pixilart" },
+      playUrl: "https://jimjimgames.itch.io/the-shy-turtle",
       cover: "images/projects/shy-turtle/cover.jpg",
       text: [
         "This game was made for a game jam that lasted roughly 2 and a half days. I, along with the other contestants were all given the task of making a game that fits best with the given music. And so when I got the music, I listened to it over and over again until I just about had it memorized. I then made multiple prototypes throughout the first 70% of the game jam, however, I wasn't fond of any. It was then when I made a bunny image, that my friend teased me about it looking like a turtle.",
@@ -152,73 +227,22 @@ window.SITE = {
         "images/projects/shy-turtle/6.png",
       ],
     },
-    {
-      id: "vestige",
-      name: "Vestige",
-      heading: "VESTIGE",
-      role: "(LEAD LEVEL DESIGNER)",
-      cover: "images/projects/vestige/cover.jpg",
-      text: [
-        "Vestige is a project that took place during my school's minor production. During this 9 week development process, I worked with the producer, artists, and programmers to ensure that this game had the looks, functionality, and immersion I was looking to give the player.",
-        "Throughout the development of the game, I had taken inspiration not only from popular games such as red dead redemption but from real-life nature as well. Given that this was a psychological thriller game, I shaped each environment to fit the scenery and the mental state of the player or monster inhabiting the domain. The Maturnal for example lives in a mountainous region, however, the maternal also represents grief.",
-        "To show this, I sculpted the mountain based on numerous references and then played into the theme by making the soul (object player needs to beat domain) held within a cradle surrounded by a picket fence. This is to represent the ideal life that the main character was hoping to have, but was never able to achieve.",
-      ],
-      images: [
-        "images/projects/vestige/1.jpg",
-        "images/projects/vestige/2.jpg",
-        "images/projects/vestige/3.jpg",
-      ],
-    },
-    {
-      id: "cosmender",
-      name: "Cosmender",
-      heading: "COSMENDER",
-      role: "(LEVEL &amp; CONTENT DESIGNER)",
-      cover: "images/projects/cosmender/cover.jpg",
-      text: [
-        "Cosmender was a game that I, along with 7 other students made in our school's game jam. We had 2 days to create a game with the theme of \"Sparkle\". First and foremost, the other game designer and I both were in complete agreement when it came to the team getting to know each other before even touching on the game's idea. And so we had a group meeting where we were able to understand each other's strengths and weaknesses.",
-        "This is undoubtedly what helped us make something so great in such a short amount of time. Once getting a solid idea for the game, I then took to pencil and paper and began structuring the layout of the map while getting input from the other designer every little bit.",
-        "After taking into account the game's loop, core pillars, and how the player would initially react to getting tossed in the game, I was able to get a solid map sketched out and sent to the artists. I then proceeded to grey box, import models and textures, build materials in Unity, apply code to the player, interactables, make particle systems, and overall assemble the whole project.",
-        "Once the project was done, this game got almost unanimous 10's across the board from the other students, and also impressed the class a year above us. This game was made in the Unity3D engine. All models provided by art students were made in Maya, along with texturing in Adobe Photoshop.",
-      ],
-      images: [
-        "images/projects/cosmender/1.jpg",
-        "images/projects/cosmender/2.gif",
-        "images/projects/cosmender/3.jpg",
-      ],
-    },
-    {
-      id: "deciquest",
-      name: "DeciQuest",
-      heading: "DECIQUEST REMASTERED",
-      role: "(PRODUCER &amp; LEAD DESIGNER)",
-      cover: "images/projects/deciquest/cover.jpg",
-      text: [
-        "DeciQuest Remastered is a passion project inspired by games I had grown up with. This game was made in about a month with a team of 3. In this game, I was the developer, level designer, artist, and programmer. In my team of 4, the other 3 were just starting out and because of that, they were only comfortable working on art for the game.",
-        "That being said, I gave them tasks of certain art that had to be done by a certain time frame and as they worked those out, I began the coding and implementation into Unity. After the initial game was finished, I then touched it up about 6 months later with a few friends who had made some new art assets for the game, and now look visually more pleasing. The game was made in Unity2D and all art was done on an online website called Pixilart.",
-      ],
-      images: [
-        "images/projects/deciquest/1.gif",
-        "images/projects/deciquest/2.gif",
-        "images/projects/deciquest/3.jpg",
-      ],
-    },
   ],
 
-  /* ---------- About Me page ---------- */
+  /* ---------- About page ---------- */
   about: {
-    title: "About me!",
+    title: "About me",
     text: [
       "My name is James Justice and I am a Game Designer/Developer. I specialize in anything Unity whether it be Unity2D, Unity 3D, and Unity OpenXR. I love making levels in games that draws the player in and keeps them engaged, whether it be by immersion in the level, or engagement in the story.",
       "Throughout my design experiences, I've found that What I love most when sculpting the game and the levels that reside within, is making it visually pleasing. I am passionate when it comes to making a good, memorable aesthetic that draws the player in and keeps them engaged, all while fitting in with the games theme and core pillars.",
       "Having been in Unity for the past 6 years, I have been able to experiment with particle systems, post-processing, lighting, animations, visual scripting, and more! I'm all about creating beautiful, immersive environments while keeping things optimized for the player's full enjoyment.",
     ],
-    toolsTitle: "Tools I KNOW",
-    tools: [
-      "Perforce (P4V)", "Unity2D", "Unity3D", "Unity OpenXR", "Bolt (Unity Visual Scripting)",
-      "Visual Studios (C#)", "Maya", "Aseprite", "Slack", "Figma", "Adobe Photoshop",
-      "HacknPlan", "Trello", "Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint",
-      "Microsoft Outlook", "Microsoft Teams", "Google Forms", "Google Docs", "Google Sheets", "Itch.io",
+    // Tools, grouped. Rename groups or move tools between them freely.
+    toolGroups: [
+      { title: "Engines & code",   tools: ["Unity 2D", "Unity 3D", "Unity OpenXR", "Bolt (Visual Scripting)", "Visual Studio (C#)"] },
+      { title: "Art & design",     tools: ["Maya", "Aseprite", "Adobe Photoshop", "Figma"] },
+      { title: "Production",       tools: ["Perforce (P4V)", "HacknPlan", "Trello", "Slack", "Microsoft Teams", "Itch.io"] },
+      { title: "Docs & office",    tools: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Microsoft Outlook", "Google Docs", "Google Sheets", "Google Forms"] },
     ],
     images: [
       "images/about/about-1.jpg",
@@ -229,10 +253,10 @@ window.SITE = {
   },
 
   /* ---------- Image Gallery ----------
-     link: the project id the picture opens when clicked (or leave it out). */
+     link: the project id the picture belongs to (or leave it out). */
   gallery: {
-    title: "Image Gallery",
-    subtitle: "All images provided are from video game projects in which I either developed, or helped developed",
+    title: "Gallery",
+    subtitle: "Screenshots from games I developed or helped develop. Click any image to enlarge it.",
     images: [
       { src: "images/gallery/01.gif", link: "curse-of-fafnir" },
       { src: "images/gallery/02.gif", link: "chronicles" },
@@ -272,6 +296,6 @@ window.SITE = {
     ],
   },
 
-  /* ---------- Footer ---------- */
-  footer: "©2020 by James Justice.",
+  /* ---------- Footer ----------  {year} becomes the current year. */
+  footer: "© {year} James Justice",
 };

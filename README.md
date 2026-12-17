@@ -31,23 +31,24 @@ the `gallery.images` list in `content.js`:
 1. Make a folder such as `images/projects/my-game/` and put a `cover.jpg` and
    your screenshots in it.
 2. In `content.js`, copy an existing project block `{ id: ..., ... },` inside
-   `projects`, paste it, and change the `id` (e.g. `"my-game"`), text, and image paths.
-3. Add `"my-game"` to `soloPage.projects` or `teamPage.projects`. The order
-   in that list is the order on the page.
+   `projects`, paste it, and change the `id` (e.g. `"my-game"`), `type`
+   (`"solo"` or `"team"`), text, facts and image paths.
+3. Projects show in the order they're listed, so put your best work first.
 
-**Remove a project:** delete its id from `soloPage` / `teamPage` (and its block
-in `projects`, if you like).
+**Remove a project:** delete its block from `projects`.
+
+**Add a Play button:** put the itch.io (or other) link in the project's `playUrl`.
 
 **Change contact links or icons:** edit the `contacts` list. Icon names come
 from https://fontawesome.com/icons (free icons only).
 
 **Change colors:** edit the variables at the top of `style.css` (for example
-`--glow-site-title` for the blue glow on your name).
+`--accent` for the cyan highlight color).
 
 ## Page addresses
 
 Each page has its own link you can share, e.g. `yoursite.net/#chronicles`,
-`#solo`, `#team`, `#about`, `#gallery`. The old Carrd addresses (`#soloprojects`,
+`#projects`, `#solo`, `#team`, `#about`, `#contact`, `#gallery`. The old Carrd addresses (`#soloprojects`,
 `#curseoffafnir`, `#aboutme`, and so on) still work.
 
 ## Putting it online for free

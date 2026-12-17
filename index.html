@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>James Justice Game Design and Development portfolio</title>
-  <meta name="description" content="Game design portfolio of James Justice — Unity 2D, 3D and VR.">
-  <meta property="og:title" content="James Justice Game Design and Development portfolio">
+  <title>James Justice — Game &amp; Level Designer</title>
+  <meta name="description" content="Game and level design portfolio of James Justice: Unity 2D, 3D and VR projects.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="James Justice — Game &amp; Level Designer">
+  <meta property="og:description" content="Game and level design portfolio: Unity 2D, 3D and VR projects.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://james-justice.net/">
   <meta property="og:image" content="https://james-justice.net/images/share-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Font + icons (free, loaded from the web) -->
+  <!-- Fonts + icons (free, loaded from the web) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200;0,300;0,400;0,700;0,900;1,200&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <link rel="stylesheet" href="style.css">
@@ -24,23 +27,44 @@
     Text, links and images:  content.js
     Colors, fonts, sizes:    style.css (see the variables at the top)
   -->
-  <div id="main">
-    <header class="container">
-      <hr>
-      <p class="site-title" id="site-title"></p>
-      <ul class="contact-icons" id="contact-icons"></ul>
-      <hr>
-      <nav><ul class="nav-buttons" id="nav-buttons"></ul></nav>
-      <hr>
-    </header>
+  <a class="skip-link" href="#page">Skip to content</a>
 
-    <main id="page"></main>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">JJ</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name"></span>
+          <span class="brand-role" id="brand-role"></span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#projects" data-page="projects">Projects</a>
+        <a href="#gallery" data-page="gallery">Gallery</a>
+        <a href="#about" data-page="about">About</a>
+      </nav>
+      <ul class="icon-links header-icons" id="header-icons"></ul>
+    </div>
+  </header>
 
-    <footer class="container">
-      <hr>
-      <p class="footer-text" id="footer-text"></p>
-      <hr>
-    </footer>
+  <main id="page" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p id="footer-text"></p>
+      <ul class="icon-links" id="footer-icons"></ul>
+    </div>
+  </footer>
+
+  <!-- Image viewer (opens when you click a screenshot) -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-btn lb-close" data-lb="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lb-btn lb-prev" data-lb="prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" data-lb="next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
   </div>
 
   <script src="content.js"></script>

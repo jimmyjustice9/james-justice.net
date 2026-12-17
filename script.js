@@ -72,9 +72,18 @@
           <div class="wrap hero-content">
             <h1>${S.name}</h1>
             <p class="role">${S.role}</p>
-            <p class="intro">${h.intro}</p>
           </div>
         </section>
+        ${h.pitch ? `
+        <section class="pitch">
+          <div class="wrap">
+            <h2>${h.pitch.title}</h2>
+            <div class="pitch-body">
+              <p class="pitch-headline">${h.pitch.headline}</p>
+              <p>${h.pitch.text}</p>
+            </div>
+          </div>
+        </section>` : ""}
         ${workSections("h2")}`,
       after: startSlideshow,
     };

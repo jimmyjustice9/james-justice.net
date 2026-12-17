@@ -37,7 +37,12 @@ window.SITE = {
 
   /* ---------- Home page ---------- */
   home: {
-    intro: "I design and build games in Unity (2D, 3D and VR). Most of my time goes into levels: shaping spaces, light and atmosphere so players want to stay in them.",
+    // "The Pitch": the short section under the slideshow on the home page
+    pitch: {
+      title: "The Pitch",
+      headline: "Unity game dev for over a decade, professional Game Designer for 4 years.",
+      text: "To summarize myself, I am a multi-tool. I specialize in Game Design, however with my indie experience I also am competent with C#, UI/UX, general art, and of course Unity, with over a decade of experience.",
+    },
     // The background slideshow cycles through these images.
     slideshowSeconds: 5,
     slideshow: [

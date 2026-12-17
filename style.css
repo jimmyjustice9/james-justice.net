@@ -169,6 +169,9 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.75rem; }
 .shot { display: block; padding: 0; border: 0; background: #000; cursor: zoom-in; aspect-ratio: 16 / 10; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+.shot.tall { aspect-ratio: 9 / 19; }
+.shots.all-tall { grid-template-columns: repeat(auto-fill, 15rem); }
+@media (max-width: 640px) { .shots.all-tall { grid-template-columns: 1fr 1fr; } }
 .shot:hover img { opacity: 0.85; }
 
 .next-project { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); text-decoration: none; }

@@ -247,6 +247,26 @@
     lbItems = items;
     document.querySelectorAll("[data-shot]").forEach((btn) =>
       btn.addEventListener("click", () => openLightbox(Number(btn.dataset.shot), btn)));
+    markTallShots();
+  }
+
+  // Phone screenshots (taller than wide) get tall tiles so they aren't cropped;
+  // a row made only of phone shots uses narrower columns.
+  function markTallShots() {
+    document.querySelectorAll(".shots").forEach((grid) => {
+      const imgs = [...grid.querySelectorAll(".shot img")];
+      let pending = imgs.length;
+      const done = () => {
+        if (--pending > 0) return;
+        const tall = grid.querySelectorAll(".shot.tall").length;
+        grid.classList.toggle("all-tall", tall > 0 && tall === imgs.length);
+      };
+      imgs.forEach((img) => {
+        const check = () => { img.closest(".shot").classList.toggle("tall", img.naturalHeight > img.naturalWidth * 1.2); done(); };
+        if (img.complete && img.naturalWidth) check();
+        else { img.loading = "eager"; img.addEventListener("load", check, { once: true }); img.addEventListener("error", done, { once: true }); }
+      });
+    });
   }
   function showLightbox() {
     const item = lbItems[lbIndex];

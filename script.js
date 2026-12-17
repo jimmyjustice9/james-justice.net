@@ -70,8 +70,8 @@
           <div class="slides" aria-hidden="true">${h.slideshow.map((s, i) =>
             i === 0 ? `<img src="${s}" alt="" class="show">` : `<img data-src="${s}" alt="">`).join("")}</div>
           <div class="wrap hero-content">
-            <p class="role">${S.role}</p>
             <h1>${S.name}</h1>
+            <p class="role">${S.role}</p>
           </div>
         </section>
         ${h.pitch ? `

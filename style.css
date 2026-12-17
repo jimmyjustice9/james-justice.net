@@ -148,6 +148,8 @@ ul { list-style: none; padding: 0; }
 .contrib-title { font-size: 1.6rem; margin: 2.75rem 0 1rem; }
 .contributions { max-width: var(--reading-width); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .contributions li { position: relative; padding: 0.75rem 0 0.75rem 1.4rem; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.contributions li.contrib-empty { color: var(--muted); font-style: italic; }
+.contributions li.contrib-empty::before { background: var(--muted); }
 .contributions li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 0.55rem; height: 2px; background: var(--accent); }
 .project { padding: 3rem 0 2rem; }
 .project-top { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 4rem; }

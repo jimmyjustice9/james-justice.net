@@ -98,6 +98,18 @@
     };
   }
 
+  // "My contributions" list. Visitors only see it once it has items; while you
+  // preview on your own computer an empty list shows a reminder instead.
+  const isLocalPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  function contributionsHtml(p) {
+    const items = p.contributions || [];
+    if (!items.length && !isLocalPreview) return "";
+    const list = items.length
+      ? items.map((c) => `<li>${c}</li>`).join("")
+      : `<li class="contrib-empty">Nothing listed yet. Add items to this project's <code>contributions</code> list in content.js. (Only you see this note; it's hidden on the live site.)</li>`;
+    return `<h2 class="contrib-title">My contributions</h2><ul class="contributions">${list}</ul>`;
+  }
+
   function projectPage(p) {
     const i = S.projects.indexOf(p);
     const next = S.projects[(i + 1) % S.projects.length];
@@ -118,7 +130,7 @@
                 <h1>${p.name}</h1>
                 ${p.summary ? `<p class="summary">${p.summary}</p>` : ""}
                 <div class="prose">${p.text.map((t) => `<p>${t}</p>`).join("")}</div>
-                ${(p.contributions || []).length ? `<h2 class="contrib-title">My contributions</h2><ul class="contributions">${p.contributions.map((c) => `<li>${c}</li>`).join("")}</ul>` : ""}
+                ${contributionsHtml(p)}
               </div>
               <aside>
                 <dl class="details">

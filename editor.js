@@ -21,7 +21,14 @@
       const ks = parts(path), last = ks.pop();
       ks.reduce((o, k) => o[k], S)[last] = value;
     };
-    const listOf = (el) => el.parentElement && el.parentElement.closest("[data-edit-list]");
+    // An item belongs to a list only if it's a direct entry (e.g. "...tools.3"),
+    // not something nested deeper like a tool group's title.
+    const listOf = (el) => {
+      const list = el.parentElement && el.parentElement.closest("[data-edit-list]");
+      if (!list) return null;
+      const rest = el.dataset.edit.slice(list.dataset.editList.length);
+      return el.dataset.edit.startsWith(list.dataset.editList + ".") && /^\.\d+$/.test(rest) ? list : null;
+    };
     const indexOf = (el) => Number(parts(el.dataset.edit).pop());
 
     /* ---------- Toolbar ---------- */
@@ -46,7 +53,7 @@
     function rerender(focusPath) {
       window.siteRender();
       if (focusPath) {
-        const el = document.querySelector(`[data-edit="${focusPath}"]`);
+        const el = document.querySelector(`[data-edit="${focusPath}"]`) || document.querySelector(`[data-edit^="${focusPath}."]`);
         if (el) { el.focus(); placeCaretAtEnd(el); }
       }
     }
@@ -70,7 +77,7 @@
         add.textContent = list.dataset.editAdd || "+ Add";
         add.addEventListener("click", () => {
           const arr = get(list.dataset.editList);
-          arr.push("");
+          arr.push(list.dataset.editNew ? JSON.parse(list.dataset.editNew) : "");
           markDirty();
           rerender(`${list.dataset.editList}.${arr.length - 1}`);
         });
@@ -121,8 +128,19 @@
     }, true);
 
     /* ---------- Save / on / off ---------- */
+    // Blank list items (e.g. an added tool you never typed in) aren't saved.
+    function dropBlanks(v) {
+      if (Array.isArray(v)) {
+        for (let n = v.length - 1; n >= 0; n--) {
+          if (typeof v[n] === "string" && !v[n].trim()) v.splice(n, 1); else dropBlanks(v[n]);
+        }
+      } else if (v && typeof v === "object") Object.values(v).forEach(dropBlanks);
+    }
+
     async function save() {
       if (!dirty) return;
+      dropBlanks(S);
+      rerender();
       showState("Saving…");
       try {
         const r = await fetch("/__edit/save", {

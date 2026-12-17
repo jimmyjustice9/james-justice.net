@@ -27,7 +27,8 @@
   // ed() marks text as editable and says where it lives in content.js.
   const editing = () => !!window.SITE_EDITING;
   const ed = (path, value = "") => (editing() && !/[<>]/.test(String(value)) ? ` data-edit="${path}"` : "");
-  const edList = (path, label) => (editing() ? ` data-edit-list="${path}" data-edit-add="${label}"` : "");
+  const edList = (path, label, newItem) => (editing()
+    ? ` data-edit-list="${path}" data-edit-add="${label}"${newItem ? ` data-edit-new='${JSON.stringify(newItem)}'` : ""}` : "");
   const metaLine = (p) => [p.role, p.facts && p.facts.Timeframe].filter(Boolean).join(" · ");
 
   // A project without a cover image gets a plain title block instead.
@@ -185,8 +186,8 @@
             ${shots.length ? `<div class="shots about-shots">${shotButtons(shots)}</div>` : ""}
 
             <h2 class="columns-title">Tools</h2>
-            <div class="tool-groups">${a.toolGroups.map((g) => `
-              <div><h3>${g.title}</h3><ul>${g.tools.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}
+            <div class="tool-groups"${edList("about.toolGroups", "+ Add group", { title: "New group", tools: [] })}>${a.toolGroups.map((g, gi) => `
+              <div><h3${ed(`about.toolGroups.${gi}.title`, g.title)}>${g.title}</h3><ul${edList(`about.toolGroups.${gi}.tools`, "+ Add tool")}>${g.tools.map((t, ti) => `<li${ed(`about.toolGroups.${gi}.tools.${ti}`, t)}>${t}</li>`).join("")}</ul></div>`).join("")}
             </div>
 
             <h2 class="columns-title" id="contact">Contact</h2>

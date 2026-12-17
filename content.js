@@ -37,16 +37,7 @@ window.SITE = {
 
   /* ---------- Home page ---------- */
   home: {
-    kicker: "Unity 2D · 3D · VR",
-    intro: "I'm a video game designer and developer who builds levels that pull players in and keep them there, through immersion, atmosphere and story. I've been working in Unity for the past 7 years.",
-    primaryButton: "View projects",
-    secondaryButton: { label: "Play my games", url: "https://jimjimgames.itch.io/" },
-    // Small highlight numbers under the intro. Delete the list items you don't want.
-    stats: [
-      { value: "7+",  label: "years in Unity" },
-      { value: "7",   label: "featured projects" },
-      { value: "VR",  label: "OpenXR & XR Toolkit" },
-    ],
+    intro: "I design and build games in Unity (2D, 3D and VR). Most of my time goes into levels: shaping spaces, light and atmosphere so players want to stay in them.",
     // The background slideshow cycles through these images.
     slideshowSeconds: 5,
     slideshow: [
@@ -58,31 +49,36 @@ window.SITE = {
     ],
   },
 
+  /* ---------- Project categories ----------
+     The headings projects are grouped under, in this order.          */
+  categories: [
+    { id: "professional", title: "Professional work" },
+    { id: "indie",        title: "Indie work" },
+  ],
+
   /* ---------- Projects ----------
-     Projects appear on the site in this order.
+     Within each category, projects appear in this order.
 
      To ADD a project: copy one block { ... }, give it a new id, make a
      folder in images/projects/ for its pictures, and fill in the fields.
 
      id:       short name with no spaces; becomes the page address (#id)
-     type:     "solo" or "team" (used by the Solo / Team filter)
+     category: "professional" or "indie" (must match a category id above)
      name:     project title
      role:     your role on the project
-     summary:  one sentence shown on the project card and at the top of its page
-     tags:     short labels shown on the card
-     facts:    the quick-facts panel on the project page ("" hides a row)
-     playUrl:  link to a playable build ("" hides the Play button)
+     summary:  one sentence shown under the title
+     facts:    details listed on the project page ("" hides a row)
+     playUrl:  link to the game's itch.io page ("" hides the link)
      cover:    image on the project card (wide images look best)
      text:     paragraphs for the project page
      images:   screenshots on the project page (click to enlarge)        */
   projects: [
     {
       id: "revaria",
-      type: "solo",
+      category: "indie",
       name: "Project: Revaria",
       role: "Solo Developer",
       summary: "A hand-crafted VR roguelite built with Unity's OpenXR plugin and XR Interaction Toolkit.",
-      tags: ["VR", "Unity OpenXR", "Roguelite", "In development"],
       facts: { Role: "Solo developer", Team: "Solo", Timeframe: "In development", Engine: "Unity (OpenXR, XR Interaction Toolkit)", Tools: "" },
       playUrl: "https://jimjimgames.itch.io/project-revaria",
       cover: "images/projects/revaria/cover.jpg",
@@ -100,11 +96,10 @@ window.SITE = {
     },
     {
       id: "chronicles",
-      type: "solo",
+      category: "indie",
       name: "Chronicles: Yamato Takeru",
       role: "Solo Developer",
       summary: "A 3D adventure faithful to the Japanese Chronicles, with every model, texture and level made by me.",
-      tags: ["Unity 3D", "Level design", "Narrative"],
       facts: { Role: "Solo developer", Team: "Solo", Timeframe: "~7 months", Engine: "Unity 3D", Tools: "Maya, Adobe Photoshop" },
       playUrl: "https://jimjimgames.itch.io/chronicles-yamato-takeru",
       cover: "images/projects/chronicles/cover.jpg",
@@ -120,11 +115,10 @@ window.SITE = {
     },
     {
       id: "vestige",
-      type: "team",
+      category: "professional",
       name: "Vestige",
       role: "Lead Level Designer",
       summary: "A psychological thriller where each environment is sculpted to reflect the grief of the monster that rules it.",
-      tags: ["Level design", "Psychological thriller", "Student production"],
       facts: { Role: "Lead level designer", Team: "Producer, artists & programmers", Timeframe: "9 weeks", Engine: "", Tools: "" },
       playUrl: "https://aieusa.itch.io/vestige",
       cover: "images/projects/vestige/cover.jpg",
@@ -141,11 +135,10 @@ window.SITE = {
     },
     {
       id: "cosmender",
-      type: "team",
+      category: "professional",
       name: "Cosmender",
       role: "Level & Content Designer",
       summary: "A 48-hour game jam entry on the theme \"Sparkle\": I designed the map, greyboxed it and assembled the whole project.",
-      tags: ["Game jam", "Unity 3D", "Level design"],
       facts: { Role: "Level & content designer", Team: "8 students", Timeframe: "2-day game jam", Engine: "Unity 3D", Tools: "Maya, Adobe Photoshop" },
       playUrl: "https://peterthe-geek.itch.io/cosmender",
       cover: "images/projects/cosmender/cover.jpg",
@@ -163,11 +156,10 @@ window.SITE = {
     },
     {
       id: "curse-of-fafnir",
-      type: "solo",
+      category: "indie",
       name: "The Curse of Fafnir",
       role: "Solo Developer",
       summary: "A Norse-mythology dungeon crawler with hand-animated sprites and all-original code.",
-      tags: ["Unity 2D", "Dungeon crawler", "Animation"],
       facts: { Role: "Solo developer", Team: "Solo", Timeframe: "", Engine: "Unity 2D", Tools: "Aseprite" },
       playUrl: "",
       cover: "images/projects/curse-of-fafnir/cover.jpg",
@@ -185,11 +177,10 @@ window.SITE = {
     },
     {
       id: "deciquest",
-      type: "team",
+      category: "professional",
       name: "DeciQuest Remastered",
       role: "Producer & Lead Designer",
       summary: "A retro-inspired 2D adventure where I led a team of first-time artists and handled design, code and implementation.",
-      tags: ["Unity 2D", "Production", "Pixel art"],
       facts: { Role: "Producer & lead designer", Team: "4 people", Timeframe: "~1 month (+ remaster)", Engine: "Unity 2D", Tools: "Pixilart" },
       playUrl: "",
       cover: "images/projects/deciquest/cover.jpg",
@@ -205,11 +196,10 @@ window.SITE = {
     },
     {
       id: "shy-turtle",
-      type: "solo",
+      category: "indie",
       name: "The Shy Turtle",
       role: "Solo Developer",
       summary: "A 2.5-day music jam game about a self-conscious turtle, left open for players to interpret.",
-      tags: ["Game jam", "Unity 2D", "Narrative"],
       facts: { Role: "Solo developer", Team: "Solo", Timeframe: "~2.5-day game jam", Engine: "Unity 2D", Tools: "Pixilart" },
       playUrl: "https://jimjimgames.itch.io/the-shy-turtle",
       cover: "images/projects/shy-turtle/cover.jpg",

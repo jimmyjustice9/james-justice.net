@@ -1,0 +1,279 @@
+/* =====================================================================
+   STYLE.CSS — the look of the site
+   Change the variables in :root to restyle everything at once.
+   ===================================================================== */
+:root {
+  /* Colors */
+  --page-bg: #0F0F0F;              /* very back of the page */
+  --panel-bg: rgba(18, 18, 18, 0.97); /* main content background */
+  --text: #FFFFFF;
+  --divider: rgba(255, 255, 255, 0.55); /* horizontal lines */
+  --section-border: #383E4A;       /* thin line above project pages */
+  --hover: #78FFDF;                /* hover color for icons/links */
+  --icon-ring: rgba(143, 235, 255, 0.63);
+
+  /* Glow colors */
+  --glow-site-title: #00C2FF;
+  --glow-headings: #00475E;
+  --glow-project-title: #0085FF;
+  --glow-about-title: #C8CC00;
+  --glow-tools-title: #C099C9;
+  --glow-gallery: rgba(170, 150, 255, 0.75);
+
+  /* Home page slideshow darkness (0 = none, 1 = black) */
+  --home-overlay: 0.77;
+
+  /* Fonts & sizes */
+  --font: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+  --content-width: 54rem;          /* width of the centered column */
+  --radius: 1.25rem;               /* rounded image corners */
+  --gallery-row-height: 14rem;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 200;
+  line-height: 1.625;
+  -webkit-text-size-adjust: none;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+p, h1, h2, h3, ul { margin: 0; }
+ul { list-style: none; padding: 0; }
+
+#main { background: var(--panel-bg); padding-bottom: 2.25rem; min-height: 100vh; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + 6rem);
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--divider);
+  margin: 1rem 0;
+}
+
+/* ---------- Header ---------- */
+header hr:first-child { margin-top: 0.25rem; }
+.site-title {
+  font-size: 1.625rem;
+  line-height: 1.125;
+  font-weight: 400;
+  letter-spacing: 0.25rem;
+  text-align: left;
+  text-shadow: 0.2rem 0.15rem 0.3125rem var(--glow-site-title);
+}
+.contact-icons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+.contact-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  border: 2px solid var(--icon-ring);
+  text-decoration: none;
+  font-size: 0.8em;
+  transition: transform 0.125s ease, border-color 0.125s ease, color 0.125s ease;
+}
+.contact-icons a:hover { transform: scale(1.11); border-color: var(--hover); color: var(--hover) !important; }
+
+.nav-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.nav-buttons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 1.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 200;
+  letter-spacing: 0.025rem;
+  text-decoration: none;
+  transition: transform 0.125s ease, color 0.125s ease;
+}
+.nav-buttons a:hover { transform: scale(1.11); }
+.nav-buttons a.active { color: var(--hover); }
+
+/* ---------- Footer ---------- */
+footer { text-align: center; margin-top: 0; }
+.footer-text { font-size: 0.875rem; }
+
+/* ---------- Page transitions ---------- */
+#page > section { animation: fade-up 0.6s ease both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* A full-width band with centered content inside */
+.band { width: 100%; }
+.band > .container { padding-top: 4rem; padding-bottom: 4rem; }
+.band.bordered { border-top: 1px solid var(--section-border); }
+
+/* ---------- Home ---------- */
+.home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 25rem;
+  overflow: hidden;
+  background: #000;
+  text-align: center;
+}
+.home .slides { position: absolute; inset: 0; z-index: 0; }
+.home .slides img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.75s ease;
+}
+.home .slides img.show { opacity: 1; }
+.home::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: rgba(0, 0, 0, var(--home-overlay));
+}
+.home > .container { position: relative; z-index: 2; }
+.home h1 {
+  font-size: 2.625rem;
+  line-height: 1.375;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.275rem;
+  text-shadow: 0 0 0.125rem #FFF;
+}
+.home p {
+  margin-top: 3.375rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-shadow: 0 0 0.125rem #FFF;
+}
+
+/* ---------- Project list (Solo / Team) ---------- */
+.list { text-align: center; }
+.page-heading, .list h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 200;
+  text-shadow: 0.125rem 0 0.125rem var(--glow-headings);
+}
+.list .item { margin: 1rem 0; }
+.list h2 { line-height: 1.625; margin-bottom: 1rem; }
+.cover {
+  display: inline-block;
+  width: 23.25rem;
+  max-width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+.cover img { width: 100%; height: 15rem; object-fit: cover; }
+.cover:hover { transform: scale(1.11); }
+
+/* ---------- Two-column layouts (projects, about) ---------- */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.columns.about-cols { grid-template-columns: 3fr 2fr; }
+.text-col { text-align: center; }
+.text-col p + p { margin-top: 1rem; }
+.image-col { display: flex; flex-direction: column; gap: 1rem; }
+.image-col img { width: 100%; border-radius: var(--radius); }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--icon-ring);
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: transform 0.125s ease, color 0.125s ease, border-color 0.125s ease;
+}
+.back:hover { transform: scale(1.11); color: var(--hover); border-color: var(--hover); }
+.project-title {
+  margin: 3.375rem 0;
+  font-size: 1.5rem;
+  line-height: 1.625;
+  text-shadow: 0.088rem 0.088rem 0.125rem var(--glow-project-title);
+}
+.project-title strong { font-weight: 700; }
+.body-text { font-size: 1rem; text-shadow: 0.088rem 0.088rem 0.125rem #000; }
+
+/* ---------- About ---------- */
+.about-title, .tools-title {
+  font-size: 1.5rem;
+  line-height: 1.375;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.275rem;
+  margin-bottom: 1rem;
+}
+.about-title { text-shadow: 0.088rem 0.088rem 0.625rem var(--glow-about-title); }
+.tools-title { text-shadow: 0.088rem 0.088rem 0.625rem var(--glow-tools-title); margin-top: 1.875rem; }
+.tools { line-height: 1.5; letter-spacing: 0.05rem; }
+
+/* ---------- Gallery ---------- */
+.gallery-head { text-align: center; }
+.gallery-head h1 { line-height: 1.625; }
+.gallery-head p {
+  font-size: 0.875rem; font-weight: 300; letter-spacing: 0.05rem; line-height: 2.5;
+  text-shadow: 0.088rem 0.088rem 0.125rem #000;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem 2rem;
+}
+.gallery .shot {
+  display: block;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 0.6rem 0.15rem var(--glow-gallery);
+  transition: transform 0.25s ease;
+}
+.gallery a.shot:hover { transform: scale(1.05); }
+/* min-width gives not-yet-loaded images a size so lazy loading kicks in */
+.gallery img { height: var(--gallery-row-height); width: auto; min-width: 6rem; }
+
+/* ---------- Phones & small tablets ---------- */
+@media (max-width: 736px) {
+  html { font-size: 14px; }
+  .container { padding: 0 1.5rem; }
+  .site-title { text-align: center; }
+  .contact-icons { justify-content: center; }
+  .columns, .columns.about-cols { grid-template-columns: 1fr; }
+  .cover img { height: 13rem; }
+  :root { --gallery-row-height: 9rem; }
+  .gallery { gap: 0.75rem; padding: 1rem 0.75rem; }
+}
+@media (max-width: 736px) {
+  .gallery img { max-width: calc(100vw - 1.5rem); object-fit: cover; }
+}

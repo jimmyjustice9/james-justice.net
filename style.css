@@ -1,14 +1,10 @@
-/* =====================================================================
-   STYLE.CSS — the look of the site
-   Change the variables in :root to restyle everything at once.
-   ===================================================================== */
 :root {
   /* Colors */
-  --bg: #111110;          /* page background */
-  --text: #ebe7e0;        /* main text */
-  --muted: #8f8a82;       /* secondary text */
-  --rule: #2b2926;        /* thin divider lines */
-  --accent: #f0a243;      /* used sparingly: hover, active link */
+  --bg: #111110;
+  --text: #ebe7e0;
+  --muted: #8f8a82;
+  --rule: #2b2926;
+  --accent: #f0a243;
 
   /* Fonts */
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -19,7 +15,7 @@
   --reading-width: 40rem;
 }
 
-/* ---------- Base ---------- */
+/* Base */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -53,7 +49,7 @@ ul { list-style: none; padding: 0; }
 #page:focus { outline: none; }
 .muted { color: var(--muted); }
 
-/* ---------- Header ---------- */
+/* Header */
 .site-header { position: relative; z-index: 10; }
 .header-inner { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-top: 1.6rem; padding-bottom: 1.6rem; }
 .brand {
@@ -77,10 +73,9 @@ ul { list-style: none; padding: 0; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--text); }
 .main-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 
-/* Pages over the home slideshow get a transparent header */
 .is-home .site-header { position: absolute; left: 0; right: 0; top: 0; }
 
-/* ---------- Home ---------- */
+/* Home */
 .hero { position: relative; height: calc(min(40vh, 22rem) + 5rem); min-height: 20rem; overflow: hidden; background: #000; }
 .hero .slides img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -98,7 +93,7 @@ ul { list-style: none; padding: 0; }
 .hero-content { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0.75rem; }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 4.75rem); font-weight: 700; letter-spacing: -0.005em; }
 .hero .role { font-family: var(--font-display); font-size: clamp(1rem, 1.4vw, 1.15rem); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-top: 0.2rem; }
-/* "The Pitch" section under the slideshow */
+/* Pitch */
 .pitch { padding: 0.75rem 0 0.5rem; }
 .pitch h2 { margin-bottom: 0.75rem; }
 .pitch h2 { font-size: 1.6rem; color: var(--muted); letter-spacing: 0.06em; }
@@ -107,7 +102,7 @@ ul { list-style: none; padding: 0; }
 .pitch-body p + p { font-size: 1rem; line-height: 1.55; color: var(--text); }
 
 
-/* ---------- Work lists ---------- */
+/* Work grid */
 .work-section { padding: 4.5rem 0 1rem; }
 .work-section h2 {
   display: flex; align-items: baseline; justify-content: space-between;
@@ -125,7 +120,6 @@ ul { list-style: none; padding: 0; }
 .work-item h3 { font-size: 1.9rem; margin-top: 1rem; transition: color 0.2s; }
 .work-item:hover { color: var(--text); }
 .work-item:hover h3 { color: var(--accent); }
-/* A category with a single project shows it full width */
 .work-grid > .work-item:only-child { grid-column: 1 / -1; }
 .work-grid > .work-item:only-child .thumb { aspect-ratio: 21 / 9; }
 .no-cover {
@@ -137,11 +131,7 @@ ul { list-style: none; padding: 0; }
 .no-cover span { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 4rem); text-transform: uppercase; color: #3a3733; }
 .work-item .meta { color: var(--muted); font-size: 0.98rem; margin-top: 0.35rem; }
 
-/* ---------- Project page ---------- */
-/* The banner keeps the image's own shape and shrinks with the window;
-   very tall screens are capped so the title stays near the top. */
-/* Project cover: kept whole (never cropped), about a third of the screen tall,
-   and shrinks with the window. */
+/* Project page */
 .banner img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(36vh, 20rem); }
 .banner { margin-bottom: 2rem; }
 .back-bar { padding-top: 0.25rem; padding-bottom: 1rem; }
@@ -179,7 +169,7 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 .next-project strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; }
 .next-project:hover strong { color: var(--accent); }
 
-/* ---------- About ---------- */
+/* About */
 .page { padding: 3rem 0 2rem; }
 .page-title { font-size: clamp(3rem, 8vw, 6rem); }
 .about-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; margin-top: 2.5rem; align-items: start; }
@@ -197,13 +187,13 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 .contact-list i { width: 1.2em; color: var(--muted); }
 .contact-list a:hover i { color: var(--accent); }
 
-/* ---------- Gallery ---------- */
+/* Gallery */
 .gallery-intro { color: var(--muted); margin-top: 1rem; max-width: var(--reading-width); }
 .masonry { columns: 3 17rem; column-gap: 0.75rem; margin-top: 2.5rem; }
 .masonry .shot { aspect-ratio: auto; margin-bottom: 0.75rem; break-inside: avoid; width: 100%; }
 .masonry .shot img { height: auto; min-height: 6rem; }
 
-/* ---------- Lightbox ---------- */
+/* Lightbox */
 .lightbox {
   position: fixed; inset: 0; z-index: 200;
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
@@ -218,14 +208,14 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 .lb-btn:hover { color: var(--text); }
 .lb-close { position: absolute; top: 1rem; right: 1rem; }
 
-/* ---------- Footer ---------- */
+/* Footer */
 .site-footer { margin-top: 5rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; padding-bottom: 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
 .icon-links { display: flex; gap: 1.25rem; }
 .icon-links a { color: var(--muted); text-decoration: none; font-size: 1.05rem; }
 .icon-links a:hover { color: var(--accent); }
 
-/* ---------- Tablets & phones ---------- */
+/* Responsive */
 @media (max-width: 900px) {
   .project-top, .about-columns { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-shots { grid-template-columns: 1fr 1fr; }
@@ -243,7 +233,7 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
   .lb-prev { left: 1rem; } .lb-next { right: 1rem; }
 }
 
-/* ---------- In-browser editing (only appears via "Edit site.cmd") ---------- */
+/* Edit mode */
 .edit-bar {
   position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
   display: flex; align-items: center; gap: 0.6rem;

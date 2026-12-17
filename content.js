@@ -1,46 +1,20 @@
-/* =====================================================================
-   CONTENT.JS  —  EDIT THIS FILE TO CHANGE YOUR WEBSITE
-   =====================================================================
-   Everything you see on the site (text, links, projects, images) lives
-   here. You normally never need to touch index.html or script.js.
+/*
+  Site content. Edit here or with "Edit site.cmd".
 
-   Quick rules:
-   - Text goes between quotes: "like this". If your text needs a
-     double quote inside it, write \" (backslash-quote).
-   - Every item in a list ends with a comma.
-   - Image paths are relative to this folder, e.g. "images/gallery/01.jpg".
-   - Paragraphs are lists of strings: one string = one paragraph.
-   - You can use simple HTML inside text, e.g. <strong>bold</strong>.
-   - Leave a field as "" (empty) to hide it.
-
-   After saving, refresh index.html in your browser to see the change.
-
-   EASIER: EDIT IN YOUR BROWSER
-   Double-click "Edit site.cmd", click "Edit text" at the bottom right,
-   click any outlined text to change it, then press Save (or Ctrl+S).
-   Saving from the browser rewrites this file neatly but drops any
-   // comments you added inside it (this header is always kept).
-
-   Project fields:
-     id            the page address (#id). Lowercase, no spaces.
-     category      "professional" or "indie" (see categories).
-     name, role    title, and the line under it on the Work page.
-     summary       one-sentence description under the title.
-     facts         the details list (empty ones are hidden).
-     playUrl       itch.io link; links: extra { label, url } links.
-     cover         wide banner image; images: screenshots.
-     text          paragraphs about the project.
-     contributions the "My contributions" list.
-   ===================================================================== */
+  Project fields:
+    id, category ("professional" | "indie"), name, role, summary,
+    facts, playUrl, links [{ label, url }], cover, text[],
+    contributions[], images[]
+*/
 
 window.SITE = {
 
-  /* ---------- Who you are (used in the header, home page and tab title) ---------- */
+  // Identity
   name: "James Justice",
   role: "Game Designer",
   pageTitle: "James Justice — Game Designer",
 
-  /* ---------- Contact links (footer icons and the About page). Icons: https://fontawesome.com/icons ---------- */
+  // Contact links
   contacts: [
     { label: "itch.io", url: "https://jimjimgames.itch.io/", icon: "fa-brands fa-itch-io", color: "#FA5C5C" },
     {
@@ -59,12 +33,12 @@ window.SITE = {
     { label: "Phone", url: "tel:4254041255", icon: "fa-solid fa-phone", color: "#5BE35B" },
   ],
 
-  /* ---------- Home page: slideshow images and The Pitch ---------- */
+  // Home
   home: {
     pitch: {
       title: "",
       headline: "OVER A DECADE OF GAME DEVELOPMENT",
-      text: "I'm a Game Designer first, multi-tool second. I specialize in Game Design, however with my indie experience I also am competent with C#, UI/UX, general art, and of course Unity, with over a decade of experience.",
+      text: "Game Designer first, multi-tool second. I specialize in Game Design, however with my indie experience I also am competent with C#, UI/UX, 2D/3D art, and Unity.",
     },
     slideshowSeconds: 5,
     slideshow: [
@@ -84,13 +58,13 @@ window.SITE = {
     ],
   },
 
-  /* ---------- Work categories, in the order they appear ---------- */
+  // Categories
   categories: [
     { id: "professional", title: "Professional work" },
     { id: "indie", title: "Indie work" },
   ],
 
-  /* ---------- Projects: one block per project, in the order they appear ---------- */
+  // Projects
   projects: [
     {
       id: "rift-wars",
@@ -372,7 +346,7 @@ window.SITE = {
     },
   ],
 
-  /* ---------- About page ---------- */
+  // About
   about: {
     title: "About me",
     sections: [
@@ -431,7 +405,7 @@ window.SITE = {
     images: [],
   },
 
-  /* ---------- Gallery page (link = the project id an image opens) ---------- */
+  // Gallery
   gallery: {
     title: "Gallery",
     subtitle: "Screenshots from games I developed or helped develop. Click any image to enlarge it.",
@@ -482,6 +456,6 @@ window.SITE = {
     ],
   },
 
-  /* ---------- Footer text ({year} becomes the current year) ---------- */
+  // Footer
   footer: "© {year} James Justice",
 };

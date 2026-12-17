@@ -1,13 +1,9 @@
-/* =====================================================================
-   SCRIPT.JS — builds the pages from content.js
-   You shouldn't need to edit this file. Edit content.js instead.
-   ===================================================================== */
 (function () {
   const S = window.SITE;
   const $ = (id) => document.getElementById(id);
   const byId = Object.fromEntries(S.projects.map((p) => [p.id, p]));
 
-  // Older addresses keep working (Carrd's #soloprojects, #curseoffafnir, etc.)
+  // Legacy Carrd hashes
   const aliases = {
     projects: "work", games: "work", soloprojects: "indie", teamprojects: "professional",
     solo: "indie", team: "professional", aboutme: "about",
@@ -15,23 +11,21 @@
   const squash = (s) => s.replace(/-/g, "").toLowerCase();
   const ext = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "");
 
-  /* ---------- Header & footer (built once) ---------- */
+  // Header & footer
   $("brand-name").textContent = S.name;
   $("footer-icons").innerHTML = S.contacts.map((c) => `
     <li><a href="${c.url}" aria-label="${c.label}" title="${c.label}"${ext(c.url)}>
       <i class="${c.icon}" aria-hidden="true"></i></a></li>`).join("");
   $("footer-text").textContent = S.footer.replace("{year}", new Date().getFullYear());
 
-  /* ---------- Building blocks ---------- */
-  // In-browser editing (editor.js turns this on while you preview locally).
-  // ed() marks text as editable and says where it lives in content.js.
+  // Building blocks
+  // Edit-mode attributes (see editor.js)
   const editing = () => !!window.SITE_EDITING;
   const ed = (path, value = "") => (editing() && !/[<>]/.test(String(value)) ? ` data-edit="${path}"` : "");
   const edList = (path, label, newItem) => (editing()
     ? ` data-edit-list="${path}" data-edit-add="${label}"${newItem ? ` data-edit-new='${JSON.stringify(newItem)}'` : ""}` : "");
   const metaLine = (p) => [p.role, p.facts && p.facts.Timeframe].filter(Boolean).join(" · ");
 
-  // A project without a cover image gets a plain title block instead.
   const coverImg = (p, alt = "") => p.cover
     ? `<img src="${p.cover}" alt="${alt}" loading="lazy">`
     : `<div class="no-cover"><span>${p.name}</span></div>`;
@@ -64,7 +58,7 @@
       <img src="${s.src}" alt="${s.alt || ""}" loading="lazy">
     </button>`).join("");
 
-  /* ---------- Pages ---------- */
+  // Pages
   function homePage() {
     const h = S.home;
     return {
@@ -104,8 +98,6 @@
     };
   }
 
-  // "My contributions" list. Visitors only see it once it has items; while you
-  // preview on your own computer an empty list shows a reminder instead.
   const isLocalPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
   function contributionsHtml(p, i) {
     const items = p.contributions || [];
@@ -158,7 +150,6 @@
     };
   }
 
-  // About page columns. (Older content.js files had a single "text" list.)
   const aboutSections = (a) => a.sections || [{ title: "", text: a.text || [] }];
 
   function aboutPage() {
@@ -222,13 +213,13 @@
     };
   }
 
-  /* ---------- Home slideshow ---------- */
+  // Home slideshow
   let slideTimer = null;
   function startSlideshow() {
     const slides = document.querySelectorAll(".hero .slides img");
     if (slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let i = 0;
-    // Big GIFs: only download a slide just before it is needed.
+    // Lazy-load the next slide
     const load = (n) => { const el = slides[n]; if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; } };
     load(1);
     slideTimer = setInterval(() => {
@@ -239,7 +230,7 @@
     }, (S.home.slideshowSeconds || 5) * 1000);
   }
 
-  /* ---------- Lightbox ---------- */
+  // Lightbox
   const lb = $("lightbox");
   let lbItems = [], lbIndex = 0, lbReturnFocus = null;
 
@@ -250,8 +241,7 @@
     markTallShots();
   }
 
-  // Phone screenshots (taller than wide) get tall tiles so they aren't cropped;
-  // a row made only of phone shots uses narrower columns.
+  // Portrait screenshots keep their aspect ratio
   function markTallShots() {
     document.querySelectorAll(".shots").forEach((grid) => {
       const imgs = [...grid.querySelectorAll(".shot img")];
@@ -307,12 +297,11 @@
     if (e.key === "ArrowRight") step(1);
   });
 
-  /* ---------- Router: shows one page based on the #address ---------- */
+  // Router
   let firstRender = true;
-  let clickedInSite = false; // was this page opened by a link on this site?
+  let clickedInSite = false;
 
-  // Each page remembers its scroll position, so Back returns to the same spot
-  // and a newly opened page always starts at the top (no sliding).
+  // Per-entry scroll restoration
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const saveScroll = () => history.replaceState({ ...(history.state || {}), y: window.scrollY }, "");
   let saveTimer;
@@ -321,7 +310,6 @@
     const a = e.target.closest("a[href^='#']");
     if (!a) return;
     saveScroll();
-    // "Back to games" acts like the browser's Back button when the visitor came from this site
     if (a.hasAttribute("data-back") && history.state && history.state.fromSite) { e.preventDefault(); history.back(); return; }
     clickedInSite = true;
   }, true);

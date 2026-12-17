@@ -1,9 +1,4 @@
-/* =====================================================================
-   EDIT-SERVER.JS — runs the site on your own computer with editing on.
-   Start it by double-clicking "Edit site.cmd" (or run: node edit-server.js).
-   It only accepts connections from this computer. Nothing here runs on
-   the live website: GitHub Pages just serves the files as they are.
-   ===================================================================== */
+// Local dev server for the site editor. Usage: node edit-server.js [--open]
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -22,16 +17,16 @@ const TYPES = {
   ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".mp4": "video/mp4",
 };
 
-/* ---------- Turn the edited data back into a readable content.js ---------- */
+// Serialize SITE back to content.js
 const SECTION_NOTES = {
-  name: "Who you are (used in the header, home page and tab title)",
-  contacts: "Contact links (footer icons and the About page). Icons: https://fontawesome.com/icons",
-  home: "Home page: slideshow images and The Pitch",
-  categories: "Work categories, in the order they appear",
-  projects: "Projects: one block per project, in the order they appear",
-  about: "About page",
-  gallery: "Gallery page (link = the project id an image opens)",
-  footer: "Footer text ({year} becomes the current year)",
+  name: "Identity",
+  contacts: "Contact links",
+  home: "Home",
+  categories: "Categories",
+  projects: "Projects",
+  about: "About",
+  gallery: "Gallery",
+  footer: "Footer",
 };
 const ident = /^[A-Za-z_$][\w$]*$/;
 const key = (k) => (ident.test(k) ? k : JSON.stringify(k));
@@ -65,13 +60,13 @@ function buildContentJs(site) {
   const at = old.indexOf("window.SITE");
   const header = at > 0 ? old.slice(0, at) : "";
   const body = Object.keys(site).map((k, n) => {
-    const note = SECTION_NOTES[k] ? `${n ? "\n" : ""}  /* ---------- ${SECTION_NOTES[k]} ---------- */\n` : "";
+    const note = SECTION_NOTES[k] ? `${n ? "\n" : ""}  // ${SECTION_NOTES[k]}\n` : "";
     return `${note}  ${key(k)}: ${toJs(site[k], "  ")},`;
   }).join("\n");
   return `${header}window.SITE = {\n\n${body}\n};\n`;
 }
 
-/* ---------- Server ---------- */
+// Server
 function send(res, code, body, type = "text/plain; charset=utf-8") {
   res.writeHead(code, { "Content-Type": type, "Cache-Control": "no-store" });
   res.end(body);
@@ -83,7 +78,6 @@ const server = http.createServer((req, res) => {
   if (url.pathname === "/__edit/ping") return send(res, 200, "site-editor");
 
   if (url.pathname === "/__edit/save" && req.method === "POST") {
-    // Only accept saves from pages served by this server.
     const origin = req.headers.origin || "";
     if (origin && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return send(res, 403, "Forbidden");
     let data = "";
@@ -93,7 +87,7 @@ const server = http.createServer((req, res) => {
         const site = JSON.parse(data);
         if (!isObj(site) || !Array.isArray(site.projects)) throw new Error("That doesn't look like site content.");
         const out = buildContentJs(site);
-        // Make sure what we write loads back to exactly the same content.
+        // Round-trip check
         const check = {}; new Function("window", out)(check);
         if (JSON.stringify(check.SITE) !== JSON.stringify(site)) throw new Error("Check failed; nothing was saved.");
         fs.copyFileSync(CONTENT, BACKUP);

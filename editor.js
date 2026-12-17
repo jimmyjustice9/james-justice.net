@@ -1,8 +1,4 @@
-/* =====================================================================
-   EDITOR.JS — lets you edit text right on the page.
-   It only switches on when the site is opened through "Edit site.cmd"
-   (edit-server.js). On the live website it does nothing.
-   ===================================================================== */
+// In-page text editor. Only active when served by edit-server.js.
 (function () {
   if (!["localhost", "127.0.0.1"].includes(location.hostname)) return;
   fetch("/__edit/ping", { cache: "no-store" })
@@ -14,15 +10,13 @@
     const S = window.SITE;
     let dirty = false;
 
-    /* ---------- Reading and writing a spot in content.js, e.g. "projects.2.summary" ---------- */
+    // Path helpers, e.g. "projects.2.summary"
     const parts = (path) => path.split(".");
     const get = (path) => parts(path).reduce((o, k) => o[k], S);
     const set = (path, value) => {
       const ks = parts(path), last = ks.pop();
       ks.reduce((o, k) => o[k], S)[last] = value;
     };
-    // An item belongs to a list only if it's a direct entry (e.g. "...tools.3"),
-    // not something nested deeper like a tool group's title.
     const listOf = (el) => {
       const list = el.parentElement && el.parentElement.closest("[data-edit-list]");
       if (!list) return null;
@@ -31,7 +25,7 @@
     };
     const indexOf = (el) => Number(parts(el.dataset.edit).pop());
 
-    /* ---------- Toolbar ---------- */
+    // Toolbar
     const bar = document.createElement("div");
     bar.className = "edit-bar";
     bar.innerHTML = `
@@ -62,7 +56,7 @@
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
     }
 
-    /* ---------- Turn editing on for the current page ---------- */
+    // Edit mode
     function decorate() {
       if (!window.SITE_EDITING) return;
       document.querySelectorAll("[data-edit]").forEach((el) => {
@@ -86,7 +80,7 @@
     }
     document.addEventListener("site:rendered", decorate);
 
-    /* ---------- Typing ---------- */
+    // Typing
     document.addEventListener("input", (e) => {
       const el = e.target.closest && e.target.closest("[data-edit]");
       if (!el) return;
@@ -103,32 +97,29 @@
       e.preventDefault();
       const list = listOf(el);
       if (!list) { el.blur(); return; }
-      // Enter in a list starts a new item right after this one.
       const arr = get(list.dataset.editList), n = indexOf(el) + 1;
       arr.splice(n, 0, "");
       markDirty();
       rerender(`${list.dataset.editList}.${n}`);
     });
-    // Emptying a list item and clicking away removes it.
+    // Remove list items left empty
     document.addEventListener("focusout", (e) => {
       const el = e.target.closest && e.target.closest("[data-edit]");
       if (!el || el.innerText.trim()) return;
       const list = listOf(el);
       if (!list) return;
       setTimeout(() => {
-        if (!el.isConnected) return; // the page was redrawn meanwhile
+        if (!el.isConnected) return;
         get(list.dataset.editList).splice(indexOf(el), 1);
         markDirty();
         rerender();
       });
     });
-    // Links shouldn't fire while you're clicking into text to edit it.
     document.addEventListener("click", (e) => {
       if (window.SITE_EDITING && e.target.closest("[data-edit]") && e.target.closest("a")) e.preventDefault();
     }, true);
 
-    /* ---------- Save / on / off ---------- */
-    // Blank list items (e.g. an added tool you never typed in) aren't saved.
+    // Save
     function dropBlanks(v) {
       if (Array.isArray(v)) {
         for (let n = v.length - 1; n >= 0; n--) {

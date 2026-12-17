@@ -157,6 +157,9 @@
     };
   }
 
+  // About page columns. (Older content.js files had a single "text" list.)
+  const aboutSections = (a) => a.sections || [{ title: "", text: a.text || [] }];
+
   function aboutPage() {
     const a = S.about;
     const shots = a.images.map((src) => ({ src, alt: "", caption: "" }));
@@ -167,10 +170,19 @@
         <div class="page">
           <div class="wrap">
             <h1 class="page-title"${ed("about.title", a.title)}>${a.title}</h1>
-            <div class="about-grid">
-              <div class="prose"${edList("about.text", "+ Add paragraph")}>${a.text.map((t, n) => `<p${ed(`about.text.${n}`, t)}>${t}</p>`).join("")}</div>
-              <div class="shots">${shotButtons(shots)}</div>
-            </div>
+            <div class="about-columns">${aboutSections(a).map((sec, si) => {
+              const path = `about.sections.${si}`;
+              const empty = !sec.text.length && !editing();
+              if (empty && !isLocalPreview) return "";
+              return `
+              <section class="about-col">
+                <h2${ed(`${path}.title`, sec.title)}>${sec.title}</h2>
+                <div class="prose"${edList(`${path}.text`, "+ Add paragraph")}>${empty
+                  ? `<p class="contrib-empty">Nothing here yet. Click "Edit text" at the bottom right to write this. (Only you see this note.)</p>`
+                  : sec.text.map((t, n) => `<p${ed(`${path}.text.${n}`, t)}>${t}</p>`).join("")}</div>
+              </section>`;
+            }).join("")}</div>
+            ${shots.length ? `<div class="shots about-shots">${shotButtons(shots)}</div>` : ""}
 
             <h2 class="columns-title">Tools</h2>
             <div class="tool-groups">${a.toolGroups.map((g) => `

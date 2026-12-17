@@ -179,9 +179,12 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 /* ---------- About ---------- */
 .page { padding: 3rem 0 2rem; }
 .page-title { font-size: clamp(3rem, 8vw, 6rem); }
-.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 4rem; margin-top: 2.5rem; align-items: start; }
-.about-grid .prose { margin-top: 0; }
-.about-grid .shots { grid-template-columns: 1fr 1fr; }
+.about-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; margin-top: 2.5rem; align-items: start; }
+.about-col h2 { font-size: 1.6rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
+.about-col h2:empty { display: none; }
+.about-col .prose { margin-top: 1.25rem; }
+.about-col .contrib-empty { color: var(--muted); font-style: italic; }
+.about-shots { margin-top: 3.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .columns-title { font-size: 1.6rem; margin: 4.5rem 0 1.25rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
 .tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem; }
 .tool-groups h3 { font-size: 1.05rem; letter-spacing: 0.1em; color: var(--muted); font-weight: 500; margin-bottom: 0.6rem; }
@@ -221,7 +224,8 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 
 /* ---------- Tablets & phones ---------- */
 @media (max-width: 900px) {
-  .project-top, .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .project-top, .about-columns { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-shots { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 1rem; }

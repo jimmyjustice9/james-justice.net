@@ -83,7 +83,7 @@
         ${h.pitch ? `
         <section class="pitch">
           <div class="wrap">
-            <h2${ed("home.pitch.title", h.pitch.title)}>${h.pitch.title}</h2>
+            ${h.pitch.title || editing() ? `<h2${ed("home.pitch.title", h.pitch.title)}>${h.pitch.title}</h2>` : ""}
             <div class="pitch-body">
               <p class="pitch-headline"${ed("home.pitch.headline", h.pitch.headline)}>${h.pitch.headline}</p>
               <p${ed("home.pitch.text", h.pitch.text)}>${h.pitch.text}</p>

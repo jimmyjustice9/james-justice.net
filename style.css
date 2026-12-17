@@ -234,6 +234,28 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
   .lb-prev { left: 1rem; } .lb-next { right: 1rem; }
 }
 
+/* ---------- In-browser editing (only appears via "Edit site.cmd") ---------- */
+.edit-bar {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem; background: #1b1a18; border: 1px solid var(--rule);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); font-size: 0.9rem;
+}
+.edit-status { color: var(--muted); }
+.edit-bar button, .edit-add {
+  font: 600 0.95rem/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.55rem 0.8rem; border: 1px solid var(--rule); background: transparent; color: var(--text); cursor: pointer;
+}
+.edit-bar button:hover, .edit-add:hover { border-color: var(--accent); color: var(--accent); }
+.edit-bar .edit-save { background: var(--accent); border-color: var(--accent); color: #111; }
+.edit-bar .edit-save:disabled { opacity: 0.4; cursor: default; }
+.edit-add { display: block; margin-top: 0.75rem; }
+.editing [data-edit] { outline: 1px dashed rgba(240, 162, 67, 0.45); outline-offset: 3px; cursor: text; min-width: 4rem; }
+.editing [data-edit]:hover { outline-color: rgba(240, 162, 67, 0.8); }
+.editing [data-edit]:focus { outline: 2px solid var(--accent); }
+.editing [data-edit]:empty::before { content: "Click to type…"; color: var(--muted); font-style: italic; }
+.editing .contributions:empty { border-top: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

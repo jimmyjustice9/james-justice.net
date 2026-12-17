@@ -23,6 +23,11 @@
   $("footer-text").textContent = S.footer.replace("{year}", new Date().getFullYear());
 
   /* ---------- Building blocks ---------- */
+  // In-browser editing (editor.js turns this on while you preview locally).
+  // ed() marks text as editable and says where it lives in content.js.
+  const editing = () => !!window.SITE_EDITING;
+  const ed = (path, value = "") => (editing() && !/[<>]/.test(String(value)) ? ` data-edit="${path}"` : "");
+  const edList = (path, label) => (editing() ? ` data-edit-list="${path}" data-edit-add="${label}"` : "");
   const metaLine = (p) => [p.role, p.facts && p.facts.Timeframe].filter(Boolean).join(" · ");
 
   // A project without a cover image gets a plain title block instead.
@@ -40,13 +45,13 @@
   }
 
   function workSections(headingTag) {
-    return S.categories.map((cat) => {
+    return S.categories.map((cat, ci) => {
       const items = S.projects.filter((p) => p.category === cat.id);
       if (!items.length) return "";
       return `
         <section class="work-section" id="${cat.id}">
           <div class="wrap">
-            <${headingTag}>${cat.title}</${headingTag}>
+            <${headingTag}${ed(`categories.${ci}.title`, cat.title)}>${cat.title}</${headingTag}>
             <div class="work-grid">${items.map(workItem).join("")}</div>
           </div>
         </section>`;
@@ -70,17 +75,17 @@
           <div class="slides" aria-hidden="true">${h.slideshow.map((s, i) =>
             i === 0 ? `<img src="${s}" alt="" class="show">` : `<img data-src="${s}" alt="">`).join("")}</div>
           <div class="wrap hero-content">
-            <h1>${S.name}</h1>
-            <p class="role">${S.role}</p>
+            <h1${ed("name", S.name)}>${S.name}</h1>
+            <p class="role"${ed("role", S.role)}>${S.role}</p>
           </div>
         </section>
         ${h.pitch ? `
         <section class="pitch">
           <div class="wrap">
-            <h2>${h.pitch.title}</h2>
+            <h2${ed("home.pitch.title", h.pitch.title)}>${h.pitch.title}</h2>
             <div class="pitch-body">
-              <p class="pitch-headline">${h.pitch.headline}</p>
-              <p>${h.pitch.text}</p>
+              <p class="pitch-headline"${ed("home.pitch.headline", h.pitch.headline)}>${h.pitch.headline}</p>
+              <p${ed("home.pitch.text", h.pitch.text)}>${h.pitch.text}</p>
             </div>
           </div>
         </section>` : ""}
@@ -101,19 +106,20 @@
   // "My contributions" list. Visitors only see it once it has items; while you
   // preview on your own computer an empty list shows a reminder instead.
   const isLocalPreview = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
-  function contributionsHtml(p) {
+  function contributionsHtml(p, i) {
     const items = p.contributions || [];
     if (!items.length && !isLocalPreview) return "";
-    const list = items.length
-      ? items.map((c) => `<li>${c}</li>`).join("")
-      : `<li class="contrib-empty">Nothing listed yet. Add items to this project's <code>contributions</code> list in content.js. (Only you see this note; it's hidden on the live site.)</li>`;
-    return `<h2 class="contrib-title">My contributions</h2><ul class="contributions">${list}</ul>`;
+    const path = `projects.${i}.contributions`;
+    const list = items.length || editing()
+      ? items.map((c, n) => `<li${ed(`${path}.${n}`, c)}>${c}</li>`).join("")
+      : `<li class="contrib-empty">Nothing listed yet. Click "Edit text" at the bottom right to add items. (Only you see this note; it's hidden on the live site.)</li>`;
+    return `<h2 class="contrib-title">My contributions</h2><ul class="contributions"${edList(path, "+ Add item")}>${list}</ul>`;
   }
 
   function projectPage(p) {
     const i = S.projects.indexOf(p);
     const next = S.projects[(i + 1) % S.projects.length];
-    const facts = Object.entries(p.facts || {}).filter(([, v]) => v);
+    const facts = Object.entries(p.facts || {}).filter(([, v]) => v || editing());
     const shots = p.images.map((src, n) => ({ src, alt: `${p.name} screenshot ${n + 1}`, caption: p.name }));
     const catTitle = (S.categories.find((c) => c.id === p.category) || {}).title || "";
 
@@ -127,15 +133,15 @@
           <div class="wrap">
             <div class="project-top">
               <div>
-                <h1>${p.name}</h1>
-                ${p.summary ? `<p class="summary">${p.summary}</p>` : ""}
-                <div class="prose">${p.text.map((t) => `<p>${t}</p>`).join("")}</div>
-                ${contributionsHtml(p)}
+                <h1${ed(`projects.${i}.name`, p.name)}>${p.name}</h1>
+                ${p.summary || editing() ? `<p class="summary"${ed(`projects.${i}.summary`, p.summary)}>${p.summary}</p>` : ""}
+                <div class="prose"${edList(`projects.${i}.text`, "+ Add paragraph")}>${p.text.map((t, n) => `<p${ed(`projects.${i}.text.${n}`, t)}>${t}</p>`).join("")}</div>
+                ${contributionsHtml(p, i)}
               </div>
               <aside>
                 <dl class="details">
                   ${catTitle ? `<div><dt>Category</dt><dd>${catTitle}</dd></div>` : ""}
-                  ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
+                  ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd${ed(`projects.${i}.facts.${k}`, v)}>${v}</dd></div>`).join("")}
                 </dl>
                 ${[...(p.playUrl ? [{ label: "View on itch.io", url: p.playUrl }] : []), ...(p.links || [])]
                   .map((l) => `<a class="play" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}
@@ -160,9 +166,9 @@
       html: `
         <div class="page">
           <div class="wrap">
-            <h1 class="page-title">${a.title}</h1>
+            <h1 class="page-title"${ed("about.title", a.title)}>${a.title}</h1>
             <div class="about-grid">
-              <div class="prose">${a.text.map((t) => `<p>${t}</p>`).join("")}</div>
+              <div class="prose"${edList("about.text", "+ Add paragraph")}>${a.text.map((t, n) => `<p${ed(`about.text.${n}`, t)}>${t}</p>`).join("")}</div>
               <div class="shots">${shotButtons(shots)}</div>
             </div>
 
@@ -194,8 +200,8 @@
       html: `
         <div class="page">
           <div class="wrap">
-            <h1 class="page-title">${g.title}</h1>
-            <p class="gallery-intro">${g.subtitle}</p>
+            <h1 class="page-title"${ed("gallery.title", g.title)}>${g.title}</h1>
+            <p class="gallery-intro"${ed("gallery.subtitle", g.subtitle)}>${g.subtitle}</p>
             <div class="masonry">${shotButtons(shots)}</div>
           </div>
         </div>`,
@@ -310,8 +316,10 @@
     if (savedY === null && key === "contact") $("contact")?.scrollIntoView({ behavior: "instant" });
     if (!firstRender) $("page").focus({ preventScroll: true });
     firstRender = false;
+    document.dispatchEvent(new Event("site:rendered"));
   }
 
   window.addEventListener("hashchange", render);
+  window.siteRender = render;
   render();
 })();

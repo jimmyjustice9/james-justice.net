@@ -12,6 +12,29 @@ nothing to install. Double-click `index.html` to view it.
 | `images/`       | Every picture, sorted into `home`, `about`, `gallery`, `projects/<name>` | Add or replace files |
 | `index.html`    | Page skeleton                                        | Rarely              |
 | `script.js`     | Builds the pages from `content.js`                   | No                  |
+| `Edit site.cmd` | Double-click to edit text in your browser            | Just run it         |
+| `edit-server.js`, `editor.js` | The in-browser editor (only works on your computer) | No |
+
+## Edit text in your browser (easiest)
+
+1. Double-click **`Edit site.cmd`**. A small black window opens (leave it open)
+   and the site opens in your browser at http://localhost:8137.
+2. Click **Edit text** at the bottom right. Editable text gets an orange
+   dotted outline.
+3. Click any outlined text and type.
+   - In a list (paragraphs, My contributions), **Enter** starts a new item and
+     **+ Add item** adds one at the end. Delete all of an item's text and click
+     away to remove it.
+   - Empty details (Role, Engine, Tools…) show "Click to type…". Empty ones stay
+     hidden from visitors.
+4. Click **Save** (or press **Ctrl+S**). Changes are written into `content.js`.
+   The previous version is kept as `content.backup.js` in case you need it.
+5. Close the black window when you're done.
+
+This needs Node.js (already on this computer). The Edit button only appears when
+the site is opened this way, never on the live website. Images, links and new
+projects are still edited in `content.js` (see below). Saving from the browser
+rewrites `content.js` neatly but drops any `//` comments you added inside it.
 
 ## Common edits
 

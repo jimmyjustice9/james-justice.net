@@ -14,6 +14,23 @@
    - Leave a field as "" (empty) to hide it.
 
    After saving, refresh index.html in your browser to see the change.
+
+   EASIER: EDIT IN YOUR BROWSER
+   Double-click "Edit site.cmd", click "Edit text" at the bottom right,
+   click any outlined text to change it, then press Save (or Ctrl+S).
+   Saving from the browser rewrites this file neatly but drops any
+   // comments you added inside it (this header is always kept).
+
+   Project fields:
+     id            the page address (#id). Lowercase, no spaces.
+     category      "professional" or "indie" (see categories).
+     name, role    title, and the line under it on the Work page.
+     summary       one-sentence description under the title.
+     facts         the details list (empty ones are hidden).
+     playUrl       itch.io link; links: extra { label, url } links.
+     cover         wide banner image; images: screenshots.
+     text          paragraphs about the project.
+     contributions the "My contributions" list.
    ===================================================================== */
 
 window.SITE = {

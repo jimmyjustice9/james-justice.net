@@ -349,12 +349,14 @@ window.SITE = {
   // About
   about: {
     title: "About me",
+    portrait: "images/about/portrait.webp",
     sections: [
       {
         title: "",
         text: [
-          "Hey! I'm James Justice, and I am a Game Designer/Developer. I have over a decade of experience making video games. My game development obsession started when I was a kid, and I never grew out of it!",
-          "My skills specialize in Game Design. However, I like to make it known that I am a multi-tool. In my indie dev experience, I have learned 3D/2D art & animation, C#, UI/UX, and just about everything else under the sun. A more specific breakdown of my skills are listed at the bottom of this page.",
+          "Hey! I'm James Justice, and I am a Game Designer and Generalist. I have over a decade of experience making video games. My game development obsession started when I was a kid, and I never grew out of it!",
+          "During my professional experience as a Game Designer, I have many times helped write code for new features, work directly in Unity, and assist the Art team with pulling assets, and tweaking animations/events.",
+          "In my indie dev experience, I learned how to do just about every aspect of game development. A more specific breakdown of my skills/tools can be found below.",
         ],
       },
     ],

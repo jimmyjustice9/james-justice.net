@@ -162,6 +162,7 @@
         <div class="page">
           <div class="wrap">
             <h1 class="page-title"${ed("about.title", a.title)}>${a.title}</h1>
+            <div class="about-intro">
             <div class="about-columns">${aboutSections(a).map((sec, si) => {
               const path = `about.sections.${si}`;
               const empty = !sec.text.length && !editing();
@@ -174,6 +175,8 @@
                   : sec.text.map((t, n) => `<p${ed(`${path}.text.${n}`, t)}>${t}</p>`).join("")}</div>
               </section>`;
             }).join("")}</div>
+            ${a.portrait ? `<img class="portrait" src="${a.portrait}" alt="Portrait of ${S.name}">` : ""}
+            </div>
             ${shots.length ? `<div class="shots about-shots">${shotButtons(shots)}</div>` : ""}
 
             <h2 class="columns-title">Tools</h2>

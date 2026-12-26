@@ -172,7 +172,9 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 /* About */
 .page { padding: 3rem 0 2rem; }
 .page-title { font-size: clamp(3rem, 8vw, 6rem); }
-.about-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; margin-top: 1.5rem; align-items: start; }
+.about-intro { display: flex; align-items: center; justify-content: space-between; gap: 4rem; margin-top: 1.5rem; }
+.portrait { flex: none; width: clamp(12rem, 26vw, 20rem); aspect-ratio: 1; object-fit: cover; object-position: 55% 50%; border-radius: 50%; }
+.about-columns { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; align-items: start; }
 .about-col h2 { font-size: 1.6rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
 .about-col:only-child { grid-column: 1 / -1; max-width: 46rem; }
 .about-col .prose { margin-top: 1.25rem; }
@@ -218,6 +220,7 @@ aside .play { display: block; width: fit-content; margin-top: 0.6rem; font-famil
 /* Responsive */
 @media (max-width: 900px) {
   .project-top, .about-columns { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-intro { flex-direction: column-reverse; align-items: flex-start; gap: 2rem; }
   .about-shots { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {

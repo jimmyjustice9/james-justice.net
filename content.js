@@ -354,7 +354,7 @@ window.SITE = {
       {
         title: "",
         text: [
-          "Hey! I'm James Justice, and I am a Game Designer and Generalist. I have over a decade of experience making video games. My game development obsession started when I was a kid, and I never grew out of it!",
+          "My name is James Justice, and I am a Game Designer and Generalist with over a decade of experience making video games. My game development obsession started when I was a kid, and I never grew out of it!",
           "During my professional experience as a Game Designer, I have many times helped write code for new features, work directly in Unity, and assist the Art team with pulling assets, and tweaking animations/events.",
           "In my indie dev experience, I learned how to do just about every aspect of game development. A more specific breakdown of my skills/tools can be found below.",
         ],

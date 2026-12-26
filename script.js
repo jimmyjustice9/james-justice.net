@@ -168,7 +168,7 @@
               if (empty && !isLocalPreview) return "";
               return `
               <section class="about-col">
-                <h2${ed(`${path}.title`, sec.title)}>${sec.title}</h2>
+                ${sec.title ? `<h2${ed(`${path}.title`, sec.title)}>${sec.title}</h2>` : ""}
                 <div class="prose"${edList(`${path}.text`, "+ Add paragraph")}>${empty
                   ? `<p class="contrib-empty">Nothing here yet. Click "Edit text" at the bottom right to write this. (Only you see this note.)</p>`
                   : sec.text.map((t, n) => `<p${ed(`${path}.text.${n}`, t)}>${t}</p>`).join("")}</div>

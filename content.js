@@ -351,19 +351,10 @@ window.SITE = {
     title: "About me",
     sections: [
       {
-        title: "Game Dev",
+        title: "",
         text: [
           "Hey! I'm James Justice, and I am a Game Designer/Developer. I have over a decade of experience making video games. My game development obsession started when I was a kid, and I never grew out of it!",
           "My skills specialize in Game Design. However, I like to make it known that I am a multi-tool. In my indie dev experience, I have learned 3D/2D art & animation, C#, UI/UX, and just about everything else under the sun. A more specific breakdown of my skills are listed at the bottom of this page.",
-        ],
-      },
-      {
-        title: "Personal",
-        text: [
-          "Aside from Game Design & Development, here's a quick summary of me!",
-          "Similar my game development skills, I also have many hobbies. I love cars, and currently own a 2012 Golf R, which I'm continuously modifying.  I also enjoy cooking, sewing, Lego's, and my current obsession Magic the Gathering.",
-          "And on top of game development, I'm of course an avid gamer and collector! I own 2 N64's, 3 Wii's, a Gameboy Advanced SP, and an original Gameboy. I also own all Pokemon games for the Gameboy -> Gameboy Advanced, although I still don't have my hands on Crystal.",
-          "The last thing I'd say about me, is that I am very big on socialization and branching out of my comfort zone. Nothing has been too daunting for me, and I'm always excited to learn when I'm unfamiliar.",
         ],
       },
     ],
